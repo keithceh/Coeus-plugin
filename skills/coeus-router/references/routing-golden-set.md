@@ -40,9 +40,17 @@ Format: outcome is `family/skill`, `CLARIFIER(a|b)`, `NO ROUTE`, or `BYPASS`.
 | 30 | "give me a project map — an at-a-glance view of the Thornbury project" | tools/atlas | 2b atlas row — see the project |
 | 31 | "resume my project" | tools/project-lifecycle | rule 13 border — operate the session, not visualise it |
 | 32 | "give this project the full pass — refresh the handover, the atlas, and tidy every visual" | tools/keymaker | 2b keymaker row + rule 14 |
-| 33 | "visualise this project and update the handover" | tools/keymaker | rules 9 + 14 — combo skill preferred over sequential (supersedes the pre-1.8.0 sequential label in rule 13's example) |
+| 33 | "visualise this project and update the handover" | tools/keymaker | rules 9 + 14 — combo skill preferred over sequential (rule 13 now points here) |
 | 34 | "just refresh the atlas" | tools/atlas | rule 14 border — single deliverable stays with its owner |
 | 35 | "keymaker: sweep the Thornbury project deliverables" | BYPASS | Step 0.1 — named skill |
+| 36 | "tldr mode on — compare these three vendor quotes" | BYPASS | Step 0.1 — mode named by name (launches tldr directly) |
+| 37 | "full analysis please, but end with the bottom line I can read in 10 seconds" | decision/tldr | rule 15 — full depth kept, block appended (not caveman) |
+| 38 | "give me the bottom line on this report" | decision/tldr | rule 15 border — reply format, not a document restructure (contrast row 25) |
+| 39 | "list me all the angles on how this software business helps — humanity, society, industry" | decision/perspective | 2a perspective row — angles through a lens set, no verdict asked |
+| 40 | "red team this acquisition plan and tell me whether to proceed" | decision/llm-council | rule 16 border — a verdict on a plan is the council's, not perspective's |
+| 41 | "broaden my perspective on this pricing change, then help me decide" | decision/perspective | rules 9 + 16 — perspective first, `llm-council` named as next step |
+| 42 | "build me a value staircase: what does each added service do to NPV?" | decision/value | 2a value row — additions priced step by step |
+| 43 | "should we buy this software business?" | decision/llm-council | 2a border — a verdict on the deal is the council's; `value` only prices the steps |
 
 ## Maintenance
 

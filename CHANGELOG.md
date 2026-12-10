@@ -2,6 +2,175 @@
 
 ---
 
+## 2026-Dec-10 (v3.34.0) · 2026-Dec-10 14:10 · perspective v1.2.0 — re-grounded in the article
+
+### Changed — the default lens set now rests on the article as read
+The owner supplied the text of Reid Hoffman's "Humanity, society, industry" (LinkedIn, 25 November 2026). `references/lenses.md` §1 is rewritten from it — summarised in Coeus's words, not reproduced — and the "article not read" limit recorded at v3.31.0 and v3.32.0 is closed. Three things changed in the skill as a result:
+- **Society is a duty lens.** The article frames society as what a company owes the society that made it possible. The earlier working definition treated society as a beneficiary. Phase 2 now lists what the subject owes before what society gains; a new **Debt** prompt asks which public goods the subject rests on and what it puts back.
+- **A modest answer counts.** The scale attack now cuts inflated claims only; a small, real improvement honestly sized passes.
+- **The non-payer test.** Every map on the default lens set names one person who may never pay the business and what they can do because it succeeded — or records that the plan has no answer. New **Non-payer** prompt; new hard rule (never invent a beneficiary to fill the slot).
+
+### Added — `non_payer` in the map
+Optional `non_payer` block in `perspective_map.json` (`who`, `can_now`, `angle`, `answered`), drawn in region 2 as "The person who never pays"; `answered: false` shows it as an open gap. The builder prints a note when the block is missing. Example map and screenshot source updated.
+
+### Kept separate
+What the article says and what Coeus adds (order rule, prompts, attack battery, widening list) are now labelled apart in `lenses.md`. The author's endorsement is not implied.
+
+### Changed — documentation
+`skills/perspective/SKILL.md`, `references/lenses.md`, `references/visual_map.md`, `scripts/build_map.py`, `docs/Perspective.md`, `docs/SKILLS.md`, `skills/_shared/SKILL_REGISTRY.md`, `Coeus_LLM_HANDOVER.md`, `.claude-plugin/plugin.json` (3.34.0), `index.html` regenerated.
+
+---
+
+## 2026-Dec-10 (v3.33.0) · 2026-Dec-10 13:30 · value v1.0.0 — the value staircase
+
+### Added — `value` skill (decision family, Tier 1)
+Answers "if we add these things, in this order, is it worth it — and where should we stop?" A business is priced as a staircase: each added service, feature or segment is one stair, and each stair shows what that step adds to net present value.
+- **Two views** — cash (owner's time left out) and owner-paid (owner's time charged). Always both.
+- **Market cases** — at least three multipliers on the customer path (weak, middle, strong), each with what must be true, evidence for and against, and a judgement weight. The weakest supported case is the planning case.
+- **Three strategies, weighted** — stop at the gate, build everything, gated build. The gated build's lead over the others is what waiting for evidence is worth.
+- **Reading the stairs** — falling stairs, sign changes across markets, owner-paid view, exit dependence, peak cash.
+- **Confidence and add-ons** — a chance per step and a weight per case, labelled as judgement; other revenue ideas listed with a first test and kept out of the NPV.
+
+### Added — `skills/value/scripts/build_value.py`
+Builds `value_staircase.html` and `value_staircase.xlsx` from `value_model.json`.
+- **Page** — standard library only; inline CSS and SVG, no script, no network, light and dark themes. Four fixed regions: At a glance (answer, four tiles, waterfall) · Step by step (staircase by market, what each step adds, its chance and basis) · How to play it (strategies, DCF) · How sure. Rises and falls carry a glyph as well as a colour; market cases differ by dash as well as hue. The builder prints the reading time.
+- **Workbook** — formula-driven (inputs in blue, one sheet per market case, a Staircase sheet). Needs `openpyxl`; skipped with a message without it. On the example, workbook and page agree to better than 1e-9.
+- **Refusals** — a step with no basis or confidence, a `requires` naming a later step, wrong array lengths, weights not summing to 1.
+
+### Added — references, example, docs
+`references/value_model.md` (method, arithmetic, schema, page, simplifications), an invented example (`example_value_model.json`, `.html`, `.xlsx`), `docs/Value.md`, `assets/value-staircase.png`.
+
+### Changed — coeus-router v1.11.0
+Step 2a row for `value`; golden set rows 42–43 (one positive, one council border). Three redundant phrases trimmed (keymaker, atlas and perspective rows) to stay inside the 3,000-token cap; no routing label changed.
+
+### Changed — documentation and counts
+22 skills: `README.md`, `docs/SKILLS.md`, `docs/Installation.md`, `docs/Coeus-Architecture.md`, `Coeus_LLM_HANDOVER.md`, `skills/_shared/SKILL_REGISTRY.md`, `scripts/marketplace.json.template`, `.claude-plugin/plugin.json`, `scripts/build-index-html.py` (Value tab), `scripts/coeus_full_test.py` (`OWNED`), `index.html` regenerated.
+
+### Provenance
+Ordinary discounted-cash-flow practice arranged as an incremental staircase; no proprietary framework is reproduced. First worked through on a live software-business evaluation and generalised here. Example files use an invented subject.
+
+---
+
+## 2026-Dec-10 (v3.32.0) · 2026-Dec-10 12:55 · perspective v1.1.0 — the visual map
+
+### Changed — the deliverable is one page, picture first
+Perspective's output was a set of tables. It is now a single self-contained visual page, in the manner of the atlas: understood at a glance, finished in 10 minutes or less.
+- **Target figure** — core lenses as concentric bands with the first-ranked lens at the centre; added lenses as a dashed outer ring; every angle one mark, labelled and linked to its card. **Shape carries the verdict** (disc = Holds, ring = Holds if, cross = Falls), never colour alone; a wedge marks a cost or risk; an accent halo marks the (at most three) angles that carry weight.
+- **Four fixed regions** — At a glance (10 seconds) · What carries weight (1 minute) · The map · Use it. Lens-order conflicts are drawn as labelled arrows ("is paid for by").
+- **10-minute rule** — the builder counts visible words and prints the reading time; it warns above 10 minutes. Conditional angles show their condition with the attack folded; fallen angles are folded per lens but named; at most two conflicts are open.
+
+### Added — `skills/perspective/scripts/build_map.py`
+Builds `perspective_map.html` from `perspective_map.json`. Python standard library only. The page has inline CSS and SVG, no script, no network, light and dark themes, and prints cleanly. The builder **refuses to build** when no angle falls, no loser is named, a `holds_if` angle has no condition, or an ID is unknown — the skill's hard rules, enforced.
+
+### Added — `references/visual_map.md`, example and screenshot
+Page anatomy, encoding table, word caps, JSON schema and design sources. `references/example_map.json` and `example_map.html` are an invented example; `assets/perspective-map.png` is its first screen, used in `docs/Perspective.md`.
+
+### Design sources
+Coeus's own rules first: atlas `design_rules.md` (R1, R3, R5, R8, R10, R12, R13), the Phos palette, and the keymaker quality bar. A way of working is borrowed from four open-source design skills — nicobailon/visual-explainer, cathrynlavery/diagram-design, pbakaus/impeccable and Leonxlnx/taste-skill. They are referenced by link, not bundled; no file of theirs is copied and their authors' endorsement is not implied.
+
+### Changed — documentation
+`skills/perspective/SKILL.md` (Phase 5, hard rules, description), `references/lenses.md`, `docs/Perspective.md`, `docs/SKILLS.md`, `README.md`, `skills/_shared/SKILL_REGISTRY.md`, `Coeus_LLM_HANDOVER.md`, `.claude-plugin/plugin.json` (3.32.0), `index.html` regenerated. The router is unchanged.
+
+### Unchanged — the source limit
+The November 2026 article behind the default lens set has still not been read. See the v3.31.0 entry.
+
+---
+
+## 2026-Dec-10 (v3.31.0) · 2026-Dec-10 11:40 · perspective v1.0.0 — angles before decisions
+
+### Added — `perspective` skill (decision family, Tier 1)
+Goes wide before a decision. Lists every angle on a subject — a business, product, plan or policy — through an ordered lens set, red-teams each angle, then looks for the lenses and the losers the frame leaves out. The deliverable is a **perspective map**, never a recommendation.
+- **Five phases** — FRAME (subject, lens set, source rule) → GO WIDE (at least five angles per lens; six prompts: beneficiary, mechanism, access, knowledge, time, absence) → RED TEAM (six attacks: attribution, counterfactual, scale, inversion, lens order, evidence) → WIDEN (missing lenses, inversions, frame critique) → MAP.
+- **Verdicts** — `Holds`, `Holds if` (a named, checkable condition), `Falls`. Fallen angles stay in the map. A run in which nothing falls is repeated with the attacker's brief reversed.
+- **Default lens set** — humanity → society → industry, ordered: a lower-lens benefit never outranks a higher-lens cost; conflicts are flagged, not netted off. Any other lens set may be supplied.
+- **Hard rules** — angles are not evidence; nothing is attributed to a lens source beyond what was read; every map names at least one group made worse off; no decision is given.
+- **Files** — `skills/perspective/SKILL.md`, `skills/perspective/references/lenses.md`, `docs/Perspective.md`.
+
+### Provenance and its limit
+The ordered triad is Reid Hoffman's, verified from the transcript of the a16z Podcast episode "Reid Hoffman on AI, Consciousness, and the Future of Humanity" (20 October 2025). His LinkedIn article "Humanity, society, industry" (25 November 2026) prompted the skill, but **its body could not be retrieved and was not read**. The lens definitions are Coeus working definitions and are labelled as such in `references/lenses.md` §1; nothing in the skill summarises or quotes the article. Re-ground §1 and bump to v1.1.0 when the text is supplied. Endorsement by the author is not implied.
+
+### Changed — coeus-router v1.10.0
+- Step 1 decision row and Step 2a gain the perspective signal ("list all the angles", "three lenses", "humanity, society, industry", "broaden my perspective").
+- **Tie-breaker rule 16** — `perspective` vs `llm-council` / `ep-council` vs `minto`: the output decides. Angles with no verdict → perspective; a verdict on a plan → council ("red team this plan" stays with the council); a document to structure → minto.
+- Golden set rows 39–41 (one positive, one council border, one sequential).
+- **Token cap.** The router sat at ~2,999 of its 3,000-token cap, so the new row and rule were paid for by tightening rules 12–15: removed sentences that restated the rule beside them or duplicated golden-set rows (rule 13 now points to rule 14 for the atlas-plus-handover combo). No routing label changed.
+
+### Changed after first use
+The skill was run once on a live subject before release. Four gaps found and closed in v1.0.0: two-letter IDs for added lenses (single initials collided with Industry), a minimum of one new angle per added lens with the same red-team, inversions and frame critique placed in the map, and the Evidence column limited to its three words.
+
+### Changed — documentation and counts
+- 21 skills: `README.md` (skills table, argument hints, install checks), `docs/SKILLS.md`, `docs/Installation.md`, `docs/Coeus-Architecture.md`, `Coeus_LLM_HANDOVER.md` (header, skill table, v3.31.0 section with the new-skill file checklist), `skills/_shared/SKILL_REGISTRY.md`, `scripts/marketplace.json.template`, `.claude-plugin/plugin.json` (version, description).
+- `scripts/build-index-html.py` — Perspective tab under Skills; `index.html` regenerated.
+- `scripts/coeus_full_test.py` — `perspective` added to `OWNED`.
+
+---
+
+## 2026-Nov-30 (v3.30.0) · 2026-Nov-30 06:26 · atlas v1.4.0 — the Panorama hero, Phos 1.0.0 palette, theme toggle
+
+### Added — Panorama: the project as one radial graph (`atlas_toc.html` hero)
+The four-box ecosystem explainer that headed the Contents hub is replaced by a radial project graph adapted from the "Agent observability" session graph by Panos Kostakos (LinkedIn, 2026-11; owner-supplied post). Adapted, not copied; the author's endorsement is not implied. Layout is deterministic throughout, never force-directed:
+- **Chronology ring** — `story.beats` clockwise from 12 o'clock, oldest first. Every beat links to its `atlas.html#beat-<id>` anchor in the Story region. Fork beats get a branch tick; failure beats get a dashed ring treatment (shape and weight, never colour alone).
+- **Inside the ring** — `map.nodes` clustered by family in wedges, on inner concentric arcs. Kind is corner radius, status is dash. A node links to `node.link` when it has one, else to `atlas.html#ego=<id>`.
+- **Outside the ring** — guardrails as diamonds beside their origin beat (`guardrails[].origin_beat`), joined by a thin connector. That connector is the only always-on edge class. Open threads are squares in a NOW sector: solid = open, hollow = resolved.
+- **Relations on demand** — `map.edges` draw only on hover or selection. Panorama navigates and glances; the Map interrogates relations. The bake-off hairball ruling holds.
+- **Stats strip** — "N beats · N artefacts · N relations · N guardrails · N open threads". Each count links to its region.
+- **Episodic / semantic caption** — turns and artefacts are episodic; guardrails, threads and groupings are semantic. The caption states that the semantic layer is the model's interpretation of mined sources, not ground truth.
+- The static SVG renders with JavaScript off. JavaScript adds hover edges and the theme toggle.
+
+### Added — `atlas.html#ego=<id>` route
+Deep link to a node's ego view. Panorama artefact nodes without a file link open here.
+
+### Added — theme toggle (System → Light → Dark)
+Three-state button in the header of `atlas.html` and `atlas_toc.html`. It stamps `data-theme` on `<html>` and persists the choice in `localStorage` under `atlas-theme`, inside try/catch. Both pages render correctly when storage is unavailable.
+
+### Added — Phos 1.0.0 palette (replaces the 1.1.x set)
+A perceptual OKLCH palette: five categorical slots at two lightness tiers, one neutral slot, and a split accent (`--acc` for signals, `--acc-ink` for accent-coloured text). Slots are keyed to a frozen `group_order` position, so hiding or removing an earlier group no longer shifts later groups' colours; the compaction bug class is removed. Spec and full validator transcripts: `skills/atlas/references/palette.md`. Portable `phos-palette.css` and `phos-palette.json` ship beside the spec in `references/`. Phos is a colour system for telling groups apart. It makes no claim to improve retention or recall.
+
+**Migration note (one-time repaint).** Existing atlases are re-coloured once on their first v1.4.0 refresh: slots now key to the FROZEN `group_order` position (a neutral group consumes its position), so a family's hue can change — on this repo's own demo, green moved from the tools family to the domain family. This is deliberate: frozen keying is what guarantees colours never shift again afterwards. If a six-group atlas has its neutral group before position six, the last colour-needing group renders neutral — the review checklist now reads that as a grouping defect to fix.
+
+### Added — schema, additive only (`references/schema.md` § Panorama)
+All new fields are optional. Every pre-1.4.0 `atlas.json` renders without error and loses nothing — but colours are re-assigned once under Phos (see the migration note below).
+- `story.beats[].status` — `accepted | rejected | deferred` on decision beats
+- `story.beats[].replaces` — a beat id, drawn as an arrow on the ring
+- `now.open_threads[]` — a string (as before) or `{text, status: "open" | "resolved"}`
+- `meta.palette` — `"phos@1"` (informational)
+
+### Changed — atlas v1.3.0 → v1.4.0
+- The old four-box hero is retired. Its mechanism line moves to the Master of Content header.
+- The Panorama vs Map division is recorded in `design_rules.md`: Panorama navigates and glances; Map interrogates relations.
+- The Panorama is one region of the Contents page, not a fifth atlas region. The four frozen regions (Frame / Now / Map / Story) and the four evergreen outputs are unchanged.
+
+### Docs
+- `docs/SKILLS.md` atlas entry → v1.4, Tier 1, with the Panorama described.
+- README and `SKILL_REGISTRY.md` atlas rows updated; handover "Current version" updated.
+- `design_rules.md` gains a Panorama checklist block and a provenance-table line citing the Kostakos post.
+- `index.html` regenerated.
+
+### Validation
+- Phos 1.0.0 all-pairs colour-blind validation passes in both modes. Light: worst CVD ΔE 9.4 (jade↔amber), gate 8; normal-vision worst 17.4 (violet↔crimson). Dark: worst CVD ΔE 10.0 (jade↔amber); normal-vision worst 18.7 (violet↔crimson). Jade↔amber is the thinnest margin in the set and is recorded as such.
+- The 1.1.x palette failed the same all-pairs gate: light normal ΔE 12.9 (pink↔orange); dark CVD ΔE 1.6 (pink↔green), normal ΔE 10.6 (ochre↔orange).
+- Demo: 352 jsdom + 83 (plus 667 backward-compat, 10 byte-identical-repeat and 27 council-fix — 1,139 total) real-Chromium assertions, including real pointer and keyboard input on Panorama hover, node and beat clicks, and the theme toggle.
+- Backward compatibility: pre-1.4.0 `atlas.json` renders without error (667 dedicated assertions incl. a field-stripped variant); a second run leaves the output directory byte-identical.
+- `coeus_full_test.py` PASS 270 / FAIL 0 (ALL TESTS PASS); `build-plugin.py --check-only` CHECK PASS, 20 skills, 0 warnings.
+
+---
+
+## 2026-Nov-27 (v3.29.0) · New skill: tldr v1.0.0 — the 10-second decision block (20 skills); router v1.9.0
+
+### Added — `tldr` (decision family, Tier 1, no dependencies)
+Response-format mode re-implemented from the published prompt in Ruben Hassid's *"tldr: I am paid to read Claude"* (How to AI, Substack, 2026-Nov-27). The work above the line runs at full depth — never shortened, because the thinking is the product and summaries stack — then every reply closes with a horizontal rule and a bottom line readable alone in 10 seconds: full-word heading, one visual or table (never a paragraph), what the reader now has, up to 3 numbered judgment calls they may want to change, every failure or unverified item, and one decision (`Your call:` / `My pick:` / `Or:`, or a single `Next:` when nothing needs them). Persists until "stop tldr". Stacks with caveman (caveman owns the voice above the line, tldr the block below it); never replaces another skill's mandated artefacts. The functional labels are kept verbatim from the source; everything else is restated — no third-party files downloaded or bundled. New deep-dive page `docs/TLDR.md` wired into the landing page as a Skills-tab companion panel. Functional test: a fresh subagent given only SKILL.md + a small decision task produced a conforming reply (full-depth work, one rule, table-led standalone block, 3 numbered calls, unverified items, single decision) — the audit checklist was supplied by the test harness, so this shows the format is reliably achievable from the SKILL.md rules, not that it is unpromptable-proof. The newsletter’s Dropbox .skill file was deliberately NOT downloaded; "morph this" was honoured as a restatement/engineering of the published prompt, not a download.
+
+### Changed — coeus-router v1.9.0
+`tldr` dependency + Step-1 decision-family signal + Step-2a row; new tie-breaker 15 (tldr vs caveman vs minto: caveman compresses the whole reply, tldr keeps full depth and appends the block, minto structures a document deliverable; caveman+tldr stack). Golden set 35→38. Verification: all 38 queries blind-routed by a spec-only subagent (router SKILL.md + unlabeled queries, golden set withheld) — 36/38 exact; row 36 relabeled BYPASS (the query names the skill — tldr launches either way); row 15 is a pre-existing dual-outcome border row and returned its decision-side reading (label unchanged). Both new tldr rows (37, 38) routed correctly, including the tldr-vs-caveman close call.
+
+### Fixed — documentation drift
+docs/EP-Council.md header and version table were still at v9.4/skill v1.10 — v9.5 (skill v1.11) and v9.6 (skill v1.12) rows added; docs/EP-Council-Walkthrough.md example trap screen stopped at T12 under a T0–T13 pipeline — T13 row added; docs/SKILLS.md ep-council v1.10→v1.12, router v1.7→v1.9, golden-set count 31→38; plugin.json description was 519 chars (over the 500 cap the Desktop validator enforces) — rewritten to 487 with tldr included.
+
+### Files touched
+skills/tldr/SKILL.md (new), docs/TLDR.md (new), skills/coeus-router/SKILL.md (v1.9.0), skills/coeus-router/references/routing-golden-set.md (38 rows), skills/_shared/SKILL_REGISTRY.md, scripts/coeus_full_test.py (OWNED += tldr), scripts/build-index-html.py (tldr panel), scripts/marketplace.json.template (20-skill list), README.md (skill row, command row, counts 19→20), docs/SKILLS.md, docs/Installation.md, docs/EP-Council.md, docs/EP-Council-Walkthrough.md, Coeus_LLM_HANDOVER.md, .claude-plugin/plugin.json (3.28.0→3.29.0), index.html regen.
+
+---
+
 ## 2026-Oct-23 (v3.28.0) · EP-Council v1.12 — T14th trap: T13 Sovereign Seizure; full CrudeTruth archive pass (68 Substack + 10 LinkedIn articles)
 
 ### Source and coverage

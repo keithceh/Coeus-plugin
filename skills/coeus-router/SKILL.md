@@ -1,6 +1,6 @@
 ---
 name: coeus-router
-version: 1.8.0
+version: 1.11.0
 argument-hint: "[task — a decision, plan, prompt, deal, file, vault note, document to structure, or skill question]"
 description: >-
   Trigger on: /coeus:router, /coeus-router, "route this", "which coeus skill", "pick the right coeus skill", "coeus help me decide", "not sure which coeus", "coeus guru", "skill selector".
@@ -12,6 +12,9 @@ dependencies:
   - the-architect
   - prompt-master
   - caveman
+  - tldr
+  - perspective
+  - value
   - plugin-creator
   - ooxml-repair
   - ooxml-fields
@@ -28,12 +31,10 @@ dependencies:
 
 # Coeus Router — Tier-3 Meta-Skill
 
-This is a **router-only** skill — the Coeus guru / skill selector. It has no
-analysis, no compression, no deliberation logic. Its sole job is to read the
-user's request, pick the correct Coeus skill, and **launch it** (see Output
-Format). A route that names a skill but does not launch it is incomplete.
-
-Producing analysis here means you routed wrong — re-route.
+Router-only — the Coeus guru / skill selector. No analysis, no compression,
+no deliberation: read the request, pick the correct Coeus skill, and **launch
+it** (see Output Format). A route that does not launch is incomplete;
+producing analysis here means you routed wrong — re-route.
 
 ---
 
@@ -49,7 +50,7 @@ Three outcomes, checked before any family matching:
 
 ### Steps 1–2 — Family, then skill
 
-The router decides in two steps. **Step 1: which family.** **Step 2: which skill inside that family.** This keeps each step's candidate list small (the documented catalog-degradation threshold for LLM tool selection is ~15–20 candidates) and lets new families be added without rewriting existing rules. Every Step-2 table matches top-down; first match wins.
+Two steps: **Step 1: which family. Step 2: which skill inside it.** Small candidate lists (LLM tool selection degrades past ~15–20 candidates); new families add without rewriting existing rules. Every Step-2 table matches top-down; first match wins.
 
 ### Step 1 — Pick the Family
 
@@ -57,17 +58,15 @@ The router decides in two steps. **Step 1: which family.** **Step 2: which skill
 |---|---|
 | A DUG Insight project (`project.dugprj`, `.dugprj`), horizons / polygons / volumes / processes from a seismic project, OpendTect-style audit, or "what's in this DUG project" | **seismic** |
 | A DOCX/Word file, OOXML, SEQ/REF fields, figure/table captions, "fix Word", "audit captions", "figure inventory", a project handover / session resume / file audit, or a visual map / at-a-glance explanation of a whole project, or an end-to-end pass over a whole project's deliverables | **tools** |
-| A decision, plan, strategy, deal, prompt, compression, council, premortem, red-team, plugin packaging, or "stress-test" anything | **decision** |
+| A decision, plan, strategy, deal, prompt, compression, a bottom-line / tldr response mode, angles / perspectives, council, premortem, red-team, plugin packaging, or "stress-test" anything | **decision** |
 | An Obsidian vault, vault notes, `.obsidian`, note tags (add/remove/rename), "search my vault", or moving/deleting notes | **vault** |
 | Structuring or restructuring a memo, report, proposal, recommendation, update, or deck storyline for a reader — "pyramid", "Minto", "SCQ", answer-first / lead-with-the-answer requests, or a structural review of an existing document | **writing** |
 
-If multiple signals are present, the more concrete artefact wins (a file path
-to `project.dugprj` beats a generic word like "decision"; a DOCX path beats
-"strategy"; a named vault note path beats a generic reference to another
-family). Among artefact families, the file-extension or domain noun is
-authoritative — a request that names *both* DUG and DOCX gets a one-line
-clarifier, not a guess. If no signal is clearly present, ask one clarifier
-and stop.
+Multiple signals: the more concrete artefact wins (`project.dugprj` beats
+"decision"; a DOCX path beats "strategy"; a named vault note beats a generic
+reference). Among artefact families the file-extension or domain noun is
+authoritative — naming *both* DUG and DOCX gets a one-line clarifier, not a
+guess. No clear signal: ask one clarifier and stop.
 
 ### Step 2a — Skill Within `decision`
 
@@ -78,6 +77,9 @@ and stop.
 | Asks to evaluate, regression-test, or synthesize routing scenarios for Coeus's own routing ("routing eval", "test coeus routing", "grade routing", "router regression") | `seer` | `/coeus:seer` |
 | Is "engineer this prompt", "optimise prompt", "refine my prompt for…" with NO compression need | `prompt-master` | `/coeus:prompt-master` |
 | Is "compress this", "talk like caveman", "less tokens" applied to a prompt or short instruction | `caveman` | `/coeus:caveman` |
+| Wants the full answer kept but a 10-second decision-ready bottom line appended — "tldr", "bottom line", "10-second answer", "decision block" | `tldr` | `/coeus:tldr` |
+| Wants angles or perspectives on a subject, not a verdict — "list all the angles", "three lenses" | `perspective` | `/coeus:perspective` |
+| Wants additions priced step by step — "value staircase", "NPV by step" | `value` | `/coeus:value` |
 | Says "morph", "morph this", or wants prompt-engineering THEN compression (the pipeline) | `morpheus` | `/coeus:morpheus` |
 | Is a high-stakes decision / complex strategy that benefits from BOTH prompt-engineering AND adversarial deliberation | `the-architect` | `/coeus:the-architect` |
 | Is a general decision, plan, or strategy that warrants multi-model stress-testing (and is NOT E&P-specific) | `llm-council` | `/coeus:llm-council` |
@@ -86,12 +88,12 @@ and stop.
 
 | If the request… | Route to | Trigger phrase to emit |
 |---|---|---|
-| Wants the whole project driven end-to-end — lifecycle AND atlas chained, every deliverable coordinated or refreshed, visual artefacts swept to the quality bar — "keymaker", "full project pass", "refresh every deliverable", "coordinate all deliverables". Checked first because it is the most specific multi-signal row; a single-deliverable ask falls through (rule 14) | `keymaker` | `/coeus:keymaker` |
+| Wants the whole project driven end-to-end — lifecycle AND atlas chained, every deliverable coordinated or refreshed, visual artefacts swept to the quality bar — "keymaker", "full project pass", "refresh every deliverable", "coordinate all deliverables". Checked first; a single-deliverable ask falls through (rule 14) | `keymaker` | `/coeus:keymaker` |
 | Mentions DOCX corruption, "unreadable content" dialog, ZIP rebuild errors, OOXML schema violations, orphaned bookmarks/comments, duplicate style IDs | `ooxml-repair` | `/coeus:ooxml-repair` |
 | Concerns SEQ fields, REF fields, figure/table caption numbering, hardcoded caption numbers, broken cross-references | `ooxml-fields` | `/coeus:ooxml-fields` |
 | Wants a figure or table inventory extracted from a DOCX to xlsx, a caption audit, or a list of all figures/tables | `docx-inventory` | `/coeus:docx-inventory` |
 | Is about resuming a multi-session project, writing or updating a handover note, updating a changelog, or auditing project files for obsolescence | `project-lifecycle` | `/coeus:project-lifecycle` |
-| Wants a project explained visually or at a glance — "project atlas", "project map", "map my project", "visualise/explain this project", an interactive overview of what a project is, contains, and how it got here | `atlas` | `/coeus:atlas` |
+| Wants a project explained visually or at a glance — "project atlas", "project map", "map my project", "visualise/explain this project" | `atlas` | `/coeus:atlas` |
 | Wants an artefact published or shared on the NAS — "publish to NAS", "push this artefact", "share this on the NAS", "new version of <artefact>", "evergreen link", "revert artefact to v<N>" | `evergreen-artefacts` | `/coeus:evergreen-artefacts` |
 
 ### Step 2c — Skill Within `seismic`
@@ -128,9 +130,13 @@ and stop.
 9. **Sequential requests (cross-family):** If the request contains two ordered tasks in different families ("audit this DUG project, then write the handover"), route and launch the FIRST task's skill now, and name the second skill as the explicit next step in the WHY line ("then hand off to `project-lifecycle`"). Never launch two skills at once; never invent a hybrid. Within one family, prefer the combo skill that already chains the steps (`morpheus`, `the-architect`) over manual sequencing.
 10. **Three-tier confidence fallback:** (a) clear signal → route and launch; (b) two skills tie after all rules → one-line clarifier naming both, user picks, then route — one clarifier max; (c) no family signal at all → NO ROUTE (Step 0 outcome 2), never a guess. A router that always picks something is more dangerous than one that says it can't.
 11. **`minto` (writing) vs `decision` family:** If the user needs the decision itself made or stress-tested ("should we…", "is this investible", "weigh the options"), route `decision` — even if a document is the eventual output. If the decision exists and the request is to communicate or structure it ("structure the board memo recommending X", "restructure this report"), route `writing`. A request for both is sequential (rule 9): decision first, name `minto` as the next step. Handover notes, changelogs, and session docs stay with `project-lifecycle` (rule 6) — never `minto`.
-12. **`seer` vs NO ROUTE (questions about Coeus):** An informational question about Coeus or its skills ("which skill does X?", "how does the router decide?") stays NO ROUTE per Step 0 — answer it directly. A request to *test, evaluate, grade, or generate scenarios for* Coeus routing is a task, not a question: route `decision/seer`. The verb decides — ask/explain → NO ROUTE; test/evaluate/grade/synthesize → `seer`.
-13. **`atlas` vs `project-lifecycle` vs `dug_binary`:** All three touch "a project". The **deliverable** decides. Wants to *see* the project — a map, an at-a-glance overview, "explain this project visually" → `atlas` (it reads the lifecycle files; it never writes them). Wants to *operate* the session — resume, handover, changelog, file-obsolescence audit → `project-lifecycle`. Names a `.dugprj` or asks for seismic volume lineage → `dug_binary` per rule 7, even when the word "map" appears ("map volume lineage" is `dug_binary`, "map my project" is `atlas`). "Visualise this project **and** update the handover" is no longer sequential: `keymaker` is the Tier-2 combo that chains both (rule 9's combo preference) — route `tools/keymaker`. A request for one diagram, or for a reasoning/decision graph, is neither — that is NO ROUTE, drawn inline.
-14. **`keymaker` vs its doors (`atlas` / `project-lifecycle` / `evergreen-artefacts`):** one deliverable named → the owner skill, always ("just refresh the atlas" → `atlas`; "update the handover" → `project-lifecycle`; "publish this" → `evergreen-artefacts`). Two or more deliverable classes, an explicit end-to-end / sweep / whole-project ask, or lifecycle + atlas chained in one request → `keymaker` (rule 9 combo preference). A first-time single-artefact build is never keymaker.
+12. **`seer` vs NO ROUTE (questions about Coeus):** An informational question about Coeus or its skills ("which skill does X?", "how does the router decide?") stays NO ROUTE per Step 0 — answer it directly. A request to *test, evaluate, grade, or generate scenarios for* Coeus routing is a task, not a question: route `decision/seer`.
+13. **`atlas` vs `project-lifecycle` vs `dug_binary`:** The **deliverable** decides. *See* the project — a map, an at-a-glance overview, "explain this project visually" → `atlas`. *Operate* the session — resume, handover, changelog, file-obsolescence audit → `project-lifecycle`. Names a `.dugprj` or seismic volume lineage → `dug_binary` per rule 7, even when "map" appears ("map volume lineage" is `dug_binary`, "map my project" is `atlas`). Both at once → `keymaker` (rule 14). One diagram, or a reasoning/decision graph, is neither — NO ROUTE, drawn inline.
+14. **`keymaker` vs its doors (`atlas` / `project-lifecycle` / `evergreen-artefacts`):** one deliverable named → the owner skill, always ("just refresh the atlas" → `atlas`). Two or more deliverable classes, an explicit end-to-end / sweep / whole-project ask, or lifecycle + atlas chained in one request → `keymaker` (rule 9 combo preference). A first-time single-artefact build is never keymaker.
+
+15. **`tldr` vs `caveman` vs `minto`:** "be brief / fewer tokens" → `caveman`; "full answer, but give me the bottom line" → `tldr`; "structure this memo / deck" → `minto`. Both caveman and tldr asked → rule 9: launch `tldr`, name `caveman` in WHY.
+
+16. **`perspective` vs the councils:** angles listed and attacked, no verdict → `perspective`; a decision, whole-plan red-team or premortem → council (rule 1); both → rule 9, `perspective` first.
 
 ---
 
@@ -174,6 +180,6 @@ Do not summarise what the target skill will do.
 
 ## When NOT To Trigger
 
-- The user explicitly names a Coeus skill (`/coeus:llm-council`, "use morpheus", etc.).
-- The request is plainly outside Coeus's scope (general chat, coding tasks, file edits).
-- The user has already received a routing answer in this conversation and is asking a follow-up of the routed-to skill.
+- The user named a Coeus skill (BYPASS).
+- The request is plainly outside Coeus's scope (general chat, coding, file edits).
+- It is a follow-up to an already-routed skill.

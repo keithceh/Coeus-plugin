@@ -1,6 +1,6 @@
 ---
 name: atlas
-version: 1.3.0
+version: 1.4.0
 argument-hint: "[create|refresh|interview] [optional project path]"
 description: >-
   Trigger on: /coeus:atlas, "project atlas", "project map", "project at a glance", "visualise this project", "visualize this project", "explain this project visually", "map my project". Builds one self-contained interactive HTML atlas of any project (coding or not): intent, scope, artifact map, causal history, guardrails, re-entry state. Fires only for a visual overview OF A PROJECT — never for DUG lineage, session resume or handover, or document structuring.
@@ -21,8 +21,9 @@ from [references/template.html](references/template.html) by replacing its
 `/*__ATLAS_DATA__*/{}` injection point — that exact literal, braces included,
 replaced whole), **`Outputs/atlas_moc.md`** (a Master of Content: the same truth
 as a linkable markdown directory) and **`Outputs/atlas_toc.html`** (a visual
-table of contents — the front door a cold reader opens first, one click from any
-artefact or any region of the atlas). Contracts for both derived files are in
+table of contents — the front door a cold reader opens first; its hero is the
+**Panorama**, the whole project as one radial graph, contract in schema.md
+§ Panorama). Contracts for both derived files are in
 [references/schema.md](references/schema.md) §§ Master of Content and Table of
 Contents. Four files, created once, updated in place forever. Every layout and encoding choice is
 governed by the ranked, evidence-graded rules in
@@ -97,11 +98,13 @@ line: `existing atlas found — refreshing in place`. Only when the file is
 genuinely absent is this a create.
 
 1. Emit or refresh `Outputs/atlas.json` against [references/schema.md](references/schema.md).
-   Set `meta.moc` to `"atlas_moc.md"` and `meta.toc` to `"atlas_toc.html"`.
+   Set `meta.moc` to `"atlas_moc.md"`, `meta.toc` to `"atlas_toc.html"`, and
+   `meta.palette` to `"phos@1"`.
 2. Grouping: fold the natural grouping into **≤ 5 reader-model groups**, or mark
    one genuinely non-peer group neutral with `"hue": null`. Colour is not your
-   decision — the template owns a fixed, validated five-slot palette and assigns
-   it by `group_order` **position**. Numeric `layout.hues` values are advisory and
+   decision — the shells own **Phos** ([references/palette.md](references/palette.md)),
+   a validated five-slot palette assigned by FROZEN `group_order` **position**
+   (a neutral group consumes its position, so later groups never repaint). Numeric `layout.hues` values are advisory and
    ignored; only `null` still carries meaning. Give every group an entry anyway,
    `null` included, so "neutral" reads as a choice.
 3. Render `Outputs/atlas.html`: copy `references/template.html`, replace the
@@ -142,7 +145,8 @@ not the delegation, is the deliverable.
    colour-only encoding; no legend or footnote key; every guardrail links to its
    origin beat; story is causal, not a dated list; four regions in canonical
    order; unknowns marked, not invented; the MoC and the ToC each exist and list
-   every map node exactly once.
+   every map node exactly once; the **Panorama block**
+   (design_rules.md §Review Checklist) passes.
 2. **Self-containment check — always.** `grep -n "http" Outputs/atlas.html`:
    hits allowed only inside the embedded JSON data, comments, or the shell's SVG
    namespace constant. Zero `<script src`, zero `<link href`; `url(` only as a
@@ -203,7 +207,9 @@ commit.
   no `atlas_2026-09-04`, no `atlas (1).html`, no backup beside the original. If
   the JSON exists the run is a refresh, whatever the invocation said.
 - **The derived pages reach no network.** Inline CSS and JS only, no CDN, no
-  webfont — and the ToC must read in full with scripting off.
+  webfont — and the ToC (Panorama included: every mark a plain `<a>`) must read
+  in full with scripting off. Both HTML pages carry the three-state theme
+  toggle; a stored choice is a convenience, never a requirement.
 - **Freeze the layout.** Regions never move; node order is inherited from the
   prior `atlas.json` on every refresh.
 - **Self-contained output.** One HTML file, inline CSS/JS, no CDN, font, image,

@@ -2,7 +2,7 @@
 
 > Renders any project — codebase, report, deal, vault, field study — as one self-contained interactive HTML file a reader can open cold and understand at a glance: intent, scope, artifact map, causal history, guardrails, re-entry state.
 
-**Version:** 1.3.0 (current) | **Triggers:** `/coeus:atlas` · `"project atlas"` · `"project map"` · `"project at a glance"` · `"visualise this project"` · `"visualize this project"` · `"explain this project visually"` · `"map my project"`
+**Version:** 1.4.0 (current) | **Triggers:** `/coeus:atlas` · `"project atlas"` · `"project map"` · `"project at a glance"` · `"visualise this project"` · `"visualize this project"` · `"explain this project visually"` · `"map my project"`
 
 ---
 
@@ -19,7 +19,7 @@ Atlas produces exactly four files, **created once and updated in place forever**
 | `Outputs/atlas.json` | Structured truth — the only file the survey writes by hand (schema in [`references/schema.md`](../skills/atlas/references/schema.md)) |
 | `Outputs/atlas.html` | Rendered from `references/template.html` by replacing the literal `/*__ATLAS_DATA__*/{}` injection point |
 | `Outputs/atlas_moc.md` | Master of Content — the same truth as a linkable markdown directory, by-group and by-kind |
-| `Outputs/atlas_toc.html` | Table of Contents — the visual front door: quick-link chips, an inline SVG ecosystem explainer, a contents grid, no-JS-complete |
+| `Outputs/atlas_toc.html` | Table of Contents — the visual front door. Its hero (v1.4.0) is the **Panorama**: the whole project as one radial, clickable graph — story beats as the chronology ring, artefacts inside clustered by family, guardrail diamonds outside tied to their origin beats, open-thread squares in the NOW notch, a linked stats strip, and an episodic/semantic caption. Quick-link chips, contents grid, filter below; no-JS-complete |
 
 A second copy of any of them — `atlas_v2`, a dated filename, a `(1).html` — is a defect. If `atlas.json` already exists, the run **is** a refresh no matter how it was invoked or what its first argument says; Atlas announces this in one line (`existing atlas found — refreshing in place`). On refresh, the MoC and ToC are derived entirely from the JSON and are overwritten in full, never merged — the one legitimate new file on a refresh is a MoC or ToC that an atlas built before it existed doesn't yet have.
 
@@ -45,6 +45,12 @@ Node drill-in is a member panel → **ego view** (node centered, parents left / 
 ## The Validated Five-Slot Palette
 
 v1.0.0 derived each group's colour as `hsl(hue, 45%, 44%)` from an integer in `layout.hues`. Run through a CVD validator (protanopia/deuteranopia, Machado 2009), the four hues this project had picked measured a worst-pair ΔE of 5.2 against a ≥8 target — they read as grey, not as identity — and no four-hue set held up in both light and dark. Atlas now ships a **fixed, validated five-slot categorical palette**, assigned by `group_order` position and never chosen by the data: numeric `layout.hues` values are advisory and ignored, and only `"hue": null` still carries meaning (that group renders neutral grey). Past five non-neutral groups the template refuses to invent a sixth hue and goes neutral — read by the review checklist as a grouping defect to fix, not a colour problem. Shape (per-`kind` corner radius) and border-dash (per-`status`) redundancy carry the same distinctions in monochrome.
+
+**Phos (v1.4.0).** The five-slot palette is now **Phos 1.0.0** ([`references/palette.md`](../skills/atlas/references/palette.md)): a perceptual OKLCH system — five categorical slots in two lightness tiers plus a slate neutral and a split magenta accent (`--acc` marks / `--acc-ink` text) — that passes the colorblind-safety validator on **all pairs, light and dark surfaces** (the previous palette failed all-pairs; dark worst-case CVD ΔE 1.6). Slots are keyed to the FROZEN `group_order` position — a neutral group consumes its position, so changing one group never repaints another. (One-time migration: existing atlases re-colour once on their first v1.4.0 refresh; a family's hue can change in that single repaint, and never again after.) Both HTML outputs carry a three-state **theme toggle** (System → Light → Dark, persisted, storage-failure-safe). Phos claims no memory-retention effect — its warrant is discriminability and consistency, and the full validator transcripts live in the spec.
+
+## The Panorama (v1.4.0)
+
+The ToC's hero is the project as one radial graph, adapted from Panos Kostakos's "Agent observability" session graph (LinkedIn, 2026-11, owner-supplied copy; originally rendered via Relate) — adapted, not endorsed; his always-on edge mesh is deliberately NOT borrowed, per the 2026-Sep bake-off ruling. The **ring** is the episodic record: story beats, oldest at 12 o'clock, clockwise — dashes mark failures, ticks mark forks, and optional decision-status renders rejected/deferred beats hollow. **Inside** the ring sit the artefacts in Phos family wedges. **Outside** sit the semantics: guardrail diamonds at their origin beat's bearing (the connector is the only always-on edge), and open-thread squares (solid open, hollow resolved) in the NOW notch the chronology sweeps toward. Every mark is a plain `<a>` — beats to `#beat-…`, artefacts to their file or the new `atlas.html#ego=<id>` route, guardrails to `#frame`, threads to `#now` — and the page reads in full with scripting off. Relations draw on hover/focus only, with verbs. Division of labor, recorded in the doctrine: **Panorama = navigate and glance; the Map = interrogate relations.** The semantic layer is the model's interpretation of mined sources, not ground truth — the caption says so.
 
 ## Survey, Gate, and Truthfulness
 
@@ -88,7 +94,8 @@ A fifth check, **council review**, is gated: only on explicit request does Atlas
 
 | Version | Date | Change |
 |---|---|---|
-| **1.3.0** (current) | 2026-Sep-08 | `atlas_toc.html` — the fourth evergreen output, a visual Contents hub with an inline SVG ecosystem explainer, quick-link chips, and a by-group/by-kind contents grid. Evergreen gate now covers four files. |
+| **1.4.0** (current) | 2026-Nov-30 | The Panorama — the ToC hero becomes the whole project as one radial clickable graph (chronology ring / artefact interior / semantic exterior), adapted from the Kostakos session-graph. Phos 1.0.0 perceptual palette (all-pairs CVD-validated, both modes) replaces the v1.1.0 set; three-state theme toggle on both HTML outputs; `#ego=` deep-link route; additive optional schema fields (beat status/replaces, resolvable threads, `meta.palette`). |
+| **1.3.0** | 2026-Sep-08 | `atlas_toc.html` — the fourth evergreen output, a visual Contents hub with an inline SVG ecosystem explainer, quick-link chips, and a by-group/by-kind contents grid. Evergreen gate now covers four files. |
 | **1.2.1** | 2026-Sep-04 | Fix: Overview drill-in dead to real mouse clicks — a pointer-capture bug shipped in v1.1.0/v1.2.0. Render check now requires verification under real pointer input, not just synthetic `dispatchEvent`. |
 | **1.2.0** | 2026-Sep-04 | `atlas_moc.md` — a Master of Content, the third evergreen output. Formalised the create/refresh gate: existing `atlas.json` forces a refresh regardless of how the run was invoked. |
 | **1.1.0** | 2026-Sep-04 | Map region replaced with three views (Overview / List / Grid) plus member-panel → ego-view drill-in, following a six-way bake-off. Validated five-slot categorical palette replaces the raw HSL derivation that failed CVD-safety validation. |

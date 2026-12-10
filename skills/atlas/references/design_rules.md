@@ -207,6 +207,7 @@ was deliberately left behind:
 | Expandable card detail levels; superseded/stale status; provenance chips | **thoughtdag** (chenxiachan/thoughtdag) | Semantic-zoom tiers adapted to R15 (summarised-and-expandable, never hidden). Its manual-workbench model and React Flow dependency were not borrowed |
 | Deterministic facts first, semantic summary second; incremental refresh touching only what changed; layer colour-coding | **Understand-Anything** (Egonex-AI) | Colour-coding held to R10's ≤5 hues. Its 7-agent pipeline and dashboard build were not borrowed |
 | Stable spatial hierarchy as the organizing metaphor; session transcripts as a minable source for Story | **mempalace** (MemPalace/mempalace) | Justified via spatial constancy (R12), **not** memory-palace claims. Its benchmark and popularity claims are credibly challenged in a public audit — do not cite them; the design idea stands on its own |
+| Radial episodic/semantic session graph — turn ring, tool-call interior, decision/question semantic exterior, status-change arrows, interpretation-not-ground-truth disclaimer | **Panos Kostakos, "Agent observability" LinkedIn post** (owner-supplied PDF, 2026-11; originally rendered via Relate) | Adapted — not endorsed — as the 1.4.0 **Panorama** (ToC hero): beats take the ring, artefact families the interior, guardrail diamonds and thread squares the exterior, `replaces` arrows and the honesty disclaimer carried over. Deliberately **not** borrowed: the always-on edge mesh — our own 2026-Sep bake-off showed an always-on mesh occludes itself at hub scale, so relations draw on hover/focus only |
 
 Convergent conclusion from all four: each built its own renderer rather than
 leaning on a diagram library, and none ships a static-markdown deliverable. A
@@ -221,10 +222,13 @@ Coeus's house rules at once.
 Content and encoding:
 
 - [ ] Every edge in `map.edges` carries a `verb`. No bare arrows.
-- [ ] ≤ 5 non-neutral groups (hard cap 7); a sixth is neutral (`"hue": null`),
-      not a duplicate. The template assigns its validated palette by
-      `group_order` position, so a *shared* colour now means too many groups,
-      not a bad hue choice — fix the grouping, not the number. Every
+- [ ] **≤ 5 entries in `group_order` BEFORE any group that needs colour** —
+      neutral groups count toward position, because Phos slots are keyed to
+      FROZEN positions (a neutral consumes its slot; nulling or removing an
+      earlier group never repaints a later one). A legitimately-coloured group
+      pushed past position 5 renders grey, which this wording makes catchable:
+      reorder or regroup, never cycle. A sixth *category* is still a grouping
+      defect (`"hue": null` is for a genuinely non-peer layer). Every
       colour-coded distinction also carries a shape or border difference (R10).
 
 Map views (all three render from the one model):
@@ -248,6 +252,37 @@ Map views (all three render from the one model):
       expansion that contains a hub's targets reproduces exactly the full-graph
       occlusion it was meant to escape — established empirically on this repo's
       own data, 2026-Sep-02.*
+
+Panorama (ToC hero — contract in schema.md § Panorama):
+
+- [ ] The ring is chronological — oldest beat at the top, clockwise, evenly
+      spaced — and every beat mark is clickable (`#beat-<id>`).
+- [ ] Every mark on the figure is a plain `<a>`: beats, artefact nodes (to
+      `nodes[].link`, else `#ego=<id>`), guardrail diamonds, thread squares —
+      the whole figure navigates with scripting off.
+- [ ] `map.edges` draw **on hover/focus only**, verb-labelled; nothing draws a
+      standing relation mesh.
+- [ ] Guardrail-diamond connectors to their origin beats are the **only**
+      always-on edges; a null-origin guardrail parks unanchored, without a
+      fabricated connector.
+- [ ] The stats-strip counts equal the JSON's counts, and each count links to
+      its region or view.
+- [ ] The episodic/semantic caption is present, carries the key for every
+      encoding that cannot sit on a mark (decision fills, replaces arc vs
+      guardrail connector, delta dots, resolved squares, status dash/fade,
+      kind radii — tight prose, no legend table), styles its disclaimer in
+      `--mut`, and ends with it: *the semantic layer — and the beat summaries,
+      types and statuses — are the model's interpretation of mined sources,
+      not ground truth*.
+- [ ] Everything wears Phos by frozen `group_order` position; failure/fork/
+      status/kind/status-dash all survive monochrome (shape, dash, fill —
+      never colour-only).
+- [ ] *Harmonisation ruling (recorded 2026-11-30):* the Panorama is for
+      **navigate + glance**; the atlas Map is for **interrogate relations**.
+      Neither page grows the other's job, and the Panorama is a region of the
+      ToC page — the hero — not a fifth atlas region (R5).
+- [ ] The retired four-box explainer does not return; its mechanism sentence
+      lives in the MoC header.
 - [ ] `delta` markers appear only on a refresh, never on a first build.
 - [ ] Colour encodes only externally-real distinctions — status, group — never an
       invented taxonomy (R11).
@@ -260,6 +295,15 @@ Map views (all three render from the one model):
 - [ ] Forks render as branches, not as separate lists.
 - [ ] Groups follow the reader's mental model, not alphabetical or path order (R5).
 - [ ] At most three signalled items (R8).
+
+*Ship-and-watch (recorded 2026-11-30, v1.5 candidates — decisions, not
+drift):* guardrail slugs on the diamonds, thread text tooltips grown into
+visible stubs, and family labels re-anchored at wedge mid-angle are candidate
+refinements. The council's cut candidate is the ToC **by-kind strip** — if
+v1.5 drops it, the family cards stay as the no-JS fallback for reaching every
+node. Wanted as smoke fixtures before v1.5: a narrow-viewport (≤390px) run, a
+six-group JSON with one `hue:null`, a dangling `replaces` id, and a >30-beat
+ring.
 
 Structure and stability:
 

@@ -1,0 +1,116 @@
+/*!
+ * Phos 1.0.0 - perceptual colour palette (Greek phos, "light")
+ * Generated 2026-11-30. Canonical spec: Coeus skills/atlas/references/palette.md
+ *
+ * Provenance: every value is DEFINED in OKLCH (see the trailing comments; the
+ * comment shows the hex measured back to OKLCH) and the hex is derived from it.
+ * Five group hues at one chroma per mode (C 0.14 light / 0.15 dark), split into
+ * two lightness tiers (light L 0.63 / 0.44; dark L 0.70 / 0.53) so that EVERY
+ * pair - not only neighbours - separates under protan/deutan simulation.
+ * Surfaces, inks and the neutral slot all sit on one slate axis (h ~257).
+ *
+ * Validation (dataviz validate_palette.js; Machado 2009 CVD @1.0; dE = OKLab x100):
+ *   light on #ffffff  adjacent  ALL CHECKS PASS  worst CVD 20.5  normal 22.1
+ *   light on #ffffff  all-pairs ALL CHECKS PASS  worst CVD  9.4  normal 17.4
+ *   dark  on #0d1014  adjacent  ALL CHECKS PASS  worst CVD 18.9  normal 20.7
+ *   dark  on #0d1014  all-pairs ALL CHECKS PASS  worst CVD 10.0  normal 18.7
+ *   + neutral (6 slots, all-pairs): CVD 9.4 / 10.0, normal 15.6 / 16.3; the
+ *     chroma-floor check FAILs on the neutral alone, by design - it is grey.
+ *   Every group hue >= 3:1 on --bg and --card in both modes.
+ *   Signal accent --acc vs every slot: normal dE >= 22.2, CVD dE >= 9.2.
+ *
+ * Rules: slots are assigned by group POSITION (--g1..--g5), never cycled;
+ * a sixth group, hue:null or ungrouped -> --g0. Status is encoded by border
+ * dash (--st-*-dash), never colour; --st-*-op / --st-*-ink are companions that
+ * apply to the MARK only, never to label text. --acc is non-text; text that must
+ * wear the accent hue uses --acc-ink. Text never wears a group colour.
+ *
+ * Theme: bare :root = light; OS dark unless data-theme="light"; data-theme="dark" forces dark.
+ */
+:root {
+  color-scheme: light;
+  --bg:      #ffffff;  /* oklch(1.000 0.000 none) */
+  --card:    #f4f6f8;  /* oklch(0.972 0.003 247.9) */
+  --code:    #eef0f4;  /* oklch(0.955 0.006 264.5) */
+  --bd:      #d6dbe3;  /* oklch(0.890 0.012 259.8) */
+  --fg:      #161b22;  /* oklch(0.220 0.016 256.8) */
+  --mut:     #5d646e;  /* oklch(0.501 0.018 257.2) */
+  --faint:   #81878f;  /* oklch(0.621 0.014 255.5) */
+  --acc:     #d64fb1;  /* oklch(0.639 0.200 340.1) */
+  --acc-ink: #aa2b8a;  /* oklch(0.520 0.190 340.1) */
+  --g1:      #3f8dda;  /* oklch(0.631 0.139 250.8) */
+  --g2:      #902632;  /* oklch(0.440 0.141 19.0) */
+  --g3:      #c17501;  /* oklch(0.630 0.140 66.1) */
+  --g4:      #623a91;  /* oklch(0.440 0.139 302.2) */
+  --g5:      #0da26b;  /* oklch(0.630 0.140 160.0) */
+  --g0:      #6a6f76;  /* oklch(0.540 0.013 256.7) */
+  --g1f:     rgba(63,141,218,0.13);
+  --g2f:     rgba(144,38,50,0.13);
+  --g3f:     rgba(193,117,1,0.13);
+  --g4f:     rgba(98,58,145,0.13);
+  --g5f:     rgba(13,162,107,0.13);
+  --g0f:     rgba(106,111,118,0.13);
+  --dim:      0.18;
+  --shadow:   0 1px 2px rgba(0,0,0,.10);
+  --scrim:    rgba(20,22,28,.42);
+  --st-active-dash: none; --st-active-op: 1; --st-active-ink: var(--fg);
+  --st-superseded-dash: 7 4; --st-superseded-op: 0.45; --st-superseded-ink: var(--mut);
+  --st-draft-dash: 2 3; --st-draft-op: 1; --st-draft-ink: var(--fg);
+  --st-unknown-dash: 9 3 2 3; --st-unknown-op: 0.65; --st-unknown-ink: var(--mut);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg:      #0d1014;  /* oklch(0.172 0.010 255.7) */
+    --card:    #13171e;  /* oklch(0.204 0.015 261.6) */
+    --code:    #080a0d;  /* oklch(0.144 0.007 256.9) */
+    --bd:      #252c35;  /* oklch(0.290 0.019 254.8) */
+    --fg:      #e5e8ec;  /* oklch(0.930 0.006 255.5) */
+    --mut:     #a0a5ac;  /* oklch(0.720 0.012 256.7) */
+    --faint:   #767b82;  /* oklch(0.581 0.012 256.7) */
+    --acc:     #feb8e6;  /* oklch(0.861 0.099 339.9) */
+    --acc-ink: #feb8e6;  /* oklch(0.861 0.099 339.9) */
+    --g1:      #4ea2f8;  /* oklch(0.699 0.151 251.3) */
+    --g2:      #b23e48;  /* oklch(0.530 0.150 18.9) */
+    --g3:      #dc8818;  /* oklch(0.699 0.150 65.8) */
+    --g4:      #7d52b3;  /* oklch(0.531 0.150 302.0) */
+    --g5:      #23ba7d;  /* oklch(0.700 0.150 159.9) */
+    --g0:      #7f848b;  /* oklch(0.611 0.012 256.7) */
+    --g1f:     rgba(78,162,248,0.18);
+    --g2f:     rgba(178,62,72,0.18);
+    --g3f:     rgba(220,136,24,0.18);
+    --g4f:     rgba(125,82,179,0.18);
+    --g5f:     rgba(35,186,125,0.18);
+    --g0f:     rgba(127,132,139,0.18);
+    --dim:      0.16;
+    --shadow:   0 1px 2px rgba(0,0,0,.45);
+    --scrim:    rgba(0,0,0,.60);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:      #0d1014;  /* oklch(0.172 0.010 255.7) */
+  --card:    #13171e;  /* oklch(0.204 0.015 261.6) */
+  --code:    #080a0d;  /* oklch(0.144 0.007 256.9) */
+  --bd:      #252c35;  /* oklch(0.290 0.019 254.8) */
+  --fg:      #e5e8ec;  /* oklch(0.930 0.006 255.5) */
+  --mut:     #a0a5ac;  /* oklch(0.720 0.012 256.7) */
+  --faint:   #767b82;  /* oklch(0.581 0.012 256.7) */
+  --acc:     #feb8e6;  /* oklch(0.861 0.099 339.9) */
+  --acc-ink: #feb8e6;  /* oklch(0.861 0.099 339.9) */
+  --g1:      #4ea2f8;  /* oklch(0.699 0.151 251.3) */
+  --g2:      #b23e48;  /* oklch(0.530 0.150 18.9) */
+  --g3:      #dc8818;  /* oklch(0.699 0.150 65.8) */
+  --g4:      #7d52b3;  /* oklch(0.531 0.150 302.0) */
+  --g5:      #23ba7d;  /* oklch(0.700 0.150 159.9) */
+  --g0:      #7f848b;  /* oklch(0.611 0.012 256.7) */
+  --g1f:     rgba(78,162,248,0.18);
+  --g2f:     rgba(178,62,72,0.18);
+  --g3f:     rgba(220,136,24,0.18);
+  --g4f:     rgba(125,82,179,0.18);
+  --g5f:     rgba(35,186,125,0.18);
+  --g0f:     rgba(127,132,139,0.18);
+  --dim:      0.16;
+  --shadow:   0 1px 2px rgba(0,0,0,.45);
+  --scrim:    rgba(0,0,0,.60);
+}

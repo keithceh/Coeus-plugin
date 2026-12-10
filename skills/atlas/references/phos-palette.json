@@ -1,0 +1,984 @@
+{
+  "name": "Phos",
+  "version": "1.0.0",
+  "generated": "2026-11-30",
+  "description": "Perceptual five-slot categorical palette + neutral, signal accent, surfaces and inks; OKLCH-defined, validated in light and dark.",
+  "colorSpace": "OKLCH (oklch strings are measured back from the hex)",
+  "tokens": {
+    "--g1": {
+      "role": "Categorical slot 1 - azure (high tier)",
+      "group": "categorical",
+      "light": {
+        "hex": "#3f8dda",
+        "oklch": "oklch(0.631 0.139 250.8)"
+      },
+      "dark": {
+        "hex": "#4ea2f8",
+        "oklch": "oklch(0.699 0.151 251.3)"
+      }
+    },
+    "--g2": {
+      "role": "Categorical slot 2 - crimson (low tier)",
+      "group": "categorical",
+      "light": {
+        "hex": "#902632",
+        "oklch": "oklch(0.440 0.141 19.0)"
+      },
+      "dark": {
+        "hex": "#b23e48",
+        "oklch": "oklch(0.530 0.150 18.9)"
+      }
+    },
+    "--g3": {
+      "role": "Categorical slot 3 - amber (high tier)",
+      "group": "categorical",
+      "light": {
+        "hex": "#c17501",
+        "oklch": "oklch(0.630 0.140 66.1)"
+      },
+      "dark": {
+        "hex": "#dc8818",
+        "oklch": "oklch(0.699 0.150 65.8)"
+      }
+    },
+    "--g4": {
+      "role": "Categorical slot 4 - violet (low tier)",
+      "group": "categorical",
+      "light": {
+        "hex": "#623a91",
+        "oklch": "oklch(0.440 0.139 302.2)"
+      },
+      "dark": {
+        "hex": "#7d52b3",
+        "oklch": "oklch(0.531 0.150 302.0)"
+      }
+    },
+    "--g5": {
+      "role": "Categorical slot 5 - jade (high tier)",
+      "group": "categorical",
+      "light": {
+        "hex": "#0da26b",
+        "oklch": "oklch(0.630 0.140 160.0)"
+      },
+      "dark": {
+        "hex": "#23ba7d",
+        "oklch": "oklch(0.700 0.150 159.9)"
+      }
+    },
+    "--g0": {
+      "role": "Neutral slot - slate (hue:null, ungrouped, past slot 5)",
+      "group": "categorical",
+      "light": {
+        "hex": "#6a6f76",
+        "oklch": "oklch(0.540 0.013 256.7)"
+      },
+      "dark": {
+        "hex": "#7f848b",
+        "oklch": "oklch(0.611 0.012 256.7)"
+      }
+    },
+    "--acc": {
+      "role": "Signal accent - delta badges (new/changed), hit/focus rings, active-view rule. Non-text.",
+      "group": "signal",
+      "light": {
+        "hex": "#d64fb1",
+        "oklch": "oklch(0.639 0.200 340.1)"
+      },
+      "dark": {
+        "hex": "#feb8e6",
+        "oklch": "oklch(0.861 0.099 339.9)"
+      }
+    },
+    "--acc-ink": {
+      "role": "Signal ink - links and any text that must wear the accent hue",
+      "group": "signal",
+      "light": {
+        "hex": "#aa2b8a",
+        "oklch": "oklch(0.520 0.190 340.1)"
+      },
+      "dark": {
+        "hex": "#feb8e6",
+        "oklch": "oklch(0.861 0.099 339.9)"
+      }
+    },
+    "--bg": {
+      "role": "Page / chart surface (the validator surface)",
+      "group": "surface",
+      "light": {
+        "hex": "#ffffff",
+        "oklch": "oklch(1.000 0.000 none)"
+      },
+      "dark": {
+        "hex": "#0d1014",
+        "oklch": "oklch(0.172 0.010 255.7)"
+      }
+    },
+    "--card": {
+      "role": "Raised surface - header, regions, overlays",
+      "group": "surface",
+      "light": {
+        "hex": "#f4f6f8",
+        "oklch": "oklch(0.972 0.003 247.9)"
+      },
+      "dark": {
+        "hex": "#13171e",
+        "oklch": "oklch(0.204 0.015 261.6)"
+      }
+    },
+    "--code": {
+      "role": "Inset surface - badges, chips, neutral fill",
+      "group": "surface",
+      "light": {
+        "hex": "#eef0f4",
+        "oklch": "oklch(0.955 0.006 264.5)"
+      },
+      "dark": {
+        "hex": "#080a0d",
+        "oklch": "oklch(0.144 0.007 256.9)"
+      }
+    },
+    "--bd": {
+      "role": "Hairline border",
+      "group": "surface",
+      "light": {
+        "hex": "#d6dbe3",
+        "oklch": "oklch(0.890 0.012 259.8)"
+      },
+      "dark": {
+        "hex": "#252c35",
+        "oklch": "oklch(0.290 0.019 254.8)"
+      }
+    },
+    "--fg": {
+      "role": "Primary ink - titles, labels, values",
+      "group": "ink",
+      "light": {
+        "hex": "#161b22",
+        "oklch": "oklch(0.220 0.016 256.8)"
+      },
+      "dark": {
+        "hex": "#e5e8ec",
+        "oklch": "oklch(0.930 0.006 255.5)"
+      }
+    },
+    "--mut": {
+      "role": "Secondary ink - descriptions, axis/meta text",
+      "group": "ink",
+      "light": {
+        "hex": "#5d646e",
+        "oklch": "oklch(0.501 0.018 257.2)"
+      },
+      "dark": {
+        "hex": "#a0a5ac",
+        "oklch": "oklch(0.720 0.012 256.7)"
+      }
+    },
+    "--faint": {
+      "role": "Muted ink - non-essential hints only (>=3:1, never body text)",
+      "group": "ink",
+      "light": {
+        "hex": "#81878f",
+        "oklch": "oklch(0.621 0.014 255.5)"
+      },
+      "dark": {
+        "hex": "#767b82",
+        "oklch": "oklch(0.581 0.012 256.7)"
+      }
+    }
+  },
+  "fills": {
+    "--g1f": {
+      "role": "Group tint for --g1 (enclosure fill)",
+      "light": {
+        "rgba": "rgba(63,141,218,0.13)"
+      },
+      "dark": {
+        "rgba": "rgba(78,162,248,0.18)"
+      }
+    },
+    "--g2f": {
+      "role": "Group tint for --g2 (enclosure fill)",
+      "light": {
+        "rgba": "rgba(144,38,50,0.13)"
+      },
+      "dark": {
+        "rgba": "rgba(178,62,72,0.18)"
+      }
+    },
+    "--g3f": {
+      "role": "Group tint for --g3 (enclosure fill)",
+      "light": {
+        "rgba": "rgba(193,117,1,0.13)"
+      },
+      "dark": {
+        "rgba": "rgba(220,136,24,0.18)"
+      }
+    },
+    "--g4f": {
+      "role": "Group tint for --g4 (enclosure fill)",
+      "light": {
+        "rgba": "rgba(98,58,145,0.13)"
+      },
+      "dark": {
+        "rgba": "rgba(125,82,179,0.18)"
+      }
+    },
+    "--g5f": {
+      "role": "Group tint for --g5 (enclosure fill)",
+      "light": {
+        "rgba": "rgba(13,162,107,0.13)"
+      },
+      "dark": {
+        "rgba": "rgba(35,186,125,0.18)"
+      }
+    },
+    "--g0f": {
+      "role": "Group tint for --g0 (enclosure fill)",
+      "light": {
+        "rgba": "rgba(106,111,118,0.13)"
+      },
+      "dark": {
+        "rgba": "rgba(127,132,139,0.18)"
+      }
+    }
+  },
+  "status": {
+    "active": {
+      "encoding": "border dash (never colour)",
+      "strokeDasharray": "none",
+      "underline": "solid",
+      "markOpacity": 1,
+      "fill": "group tint",
+      "labelInk": "--fg",
+      "labelStyle": "normal",
+      "note": "The default. Full-strength mark, primary ink."
+    },
+    "superseded": {
+      "encoding": "border dash (never colour)",
+      "strokeDasharray": "7 4",
+      "underline": "double",
+      "markOpacity": 0.45,
+      "fill": "group tint",
+      "labelInk": "--mut",
+      "labelStyle": "normal",
+      "note": "Recedes: mark at 45% so the successor reads first; label stays legible in secondary ink."
+    },
+    "draft": {
+      "encoding": "border dash (never colour)",
+      "strokeDasharray": "2 3",
+      "underline": "dotted",
+      "markOpacity": 1,
+      "fill": "none (outline only)",
+      "labelInk": "--fg",
+      "labelStyle": "normal",
+      "note": "Not yet solid: the shape is outlined, not filled; primary ink because a draft is live work."
+    },
+    "unknown": {
+      "encoding": "border dash (never colour)",
+      "strokeDasharray": "9 3 2 3",
+      "underline": "dashed",
+      "markOpacity": 0.65,
+      "fill": "group tint",
+      "labelInk": "--mut",
+      "labelStyle": "italic",
+      "note": "Unverified: dash-dot border, italic secondary-ink label so it never passes for active."
+    }
+  },
+  "assignment": {
+    "rule": "slot = 1-based position among non-null groups in layout.group_order; never cycled",
+    "neutral": "hue:null, __ungrouped__, and any group past slot 5 -> --g0",
+    "order": [
+      "azure",
+      "crimson",
+      "amber",
+      "violet",
+      "jade"
+    ]
+  },
+  "validation": {
+    "validator": "dataviz skill scripts/validate_palette.js (Machado-Oliveira-Fernandes 2009 CVD @ severity 1.0; dE = OKLab x100)",
+    "light": {
+      "surface": "#ffffff",
+      "adjacent": {
+        "verdict": "ALL CHECKS PASS",
+        "worstCvd": 20.5,
+        "worstNormal": 22.1
+      },
+      "allPairs": {
+        "verdict": "ALL CHECKS PASS",
+        "worstCvd": 9.4,
+        "worstCvdPair": "jade-amber (deutan)",
+        "worstNormal": 17.4,
+        "worstNormalPair": "violet-crimson",
+        "tritanMin": 3.6
+      },
+      "allPairsWithNeutral": {
+        "verdict": "FAILED (chroma floor only, by design: the neutral is grey)",
+        "worstCvd": 9.4,
+        "worstNormal": 15.6,
+        "worstNormalPair": "slate-azure"
+      },
+      "onCard": {
+        "surface": "#f4f6f8",
+        "verdict": "ALL CHECKS PASS"
+      }
+    },
+    "dark": {
+      "surface": "#0d1014",
+      "adjacent": {
+        "verdict": "ALL CHECKS PASS",
+        "worstCvd": 18.9,
+        "worstNormal": 20.7
+      },
+      "allPairs": {
+        "verdict": "ALL CHECKS PASS",
+        "worstCvd": 10,
+        "worstCvdPair": "jade-amber (deutan)",
+        "worstNormal": 18.7,
+        "worstNormalPair": "violet-crimson",
+        "tritanMin": 3.9
+      },
+      "allPairsWithNeutral": {
+        "verdict": "FAILED (chroma floor only, by design: the neutral is grey)",
+        "worstCvd": 10,
+        "worstNormal": 16.3,
+        "worstNormalPair": "slate-violet"
+      },
+      "onCard": {
+        "surface": "#13171e",
+        "verdict": "ALL CHECKS PASS"
+      }
+    },
+    "accentSeparation": [
+      {
+        "mode": "light",
+        "pair": "--acc vs --g1",
+        "normal": 24.2,
+        "cvd": 9.2
+      },
+      {
+        "mode": "light",
+        "pair": "--acc vs --g2",
+        "normal": 23.6,
+        "cvd": 22.1
+      },
+      {
+        "mode": "light",
+        "pair": "--acc vs --g3",
+        "normal": 23.6,
+        "cvd": 18.4
+      },
+      {
+        "mode": "light",
+        "pair": "--acc vs --g4",
+        "normal": 23.5,
+        "cvd": 14.7
+      },
+      {
+        "mode": "light",
+        "pair": "--acc vs --g5",
+        "normal": 34,
+        "cvd": 9.2
+      },
+      {
+        "mode": "light",
+        "pair": "--acc vs --g0",
+        "normal": 22.2,
+        "cvd": 9.5
+      },
+      {
+        "mode": "dark",
+        "pair": "--acc vs --g1",
+        "normal": 24.1,
+        "cvd": 12.9
+      },
+      {
+        "mode": "dark",
+        "pair": "--acc vs --g2",
+        "normal": 34.5,
+        "cvd": 33.3
+      },
+      {
+        "mode": "dark",
+        "pair": "--acc vs --g3",
+        "normal": 23.7,
+        "cvd": 22.6
+      },
+      {
+        "mode": "dark",
+        "pair": "--acc vs --g4",
+        "normal": 34.3,
+        "cvd": 32.6
+      },
+      {
+        "mode": "dark",
+        "pair": "--acc vs --g5",
+        "normal": 29.7,
+        "cvd": 14.7
+      },
+      {
+        "mode": "dark",
+        "pair": "--acc vs --g0",
+        "normal": 26.8,
+        "cvd": 21.9
+      }
+    ],
+    "contrastAudit": [
+      {
+        "mode": "light",
+        "what": "--fg on --bg",
+        "ratio": 17.3,
+        "apca": 104.2,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--mut on --bg",
+        "ratio": 5.98,
+        "apca": 79.9,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--faint on --bg",
+        "ratio": 3.62,
+        "apca": 63.8,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--acc-ink on --bg",
+        "ratio": 6.14,
+        "apca": 79.4,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--fg on --card",
+        "ratio": 15.97,
+        "apca": 98.6,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--mut on --card",
+        "ratio": 5.52,
+        "apca": 74.4,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--faint on --card",
+        "ratio": 3.34,
+        "apca": 58.3,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--acc-ink on --card",
+        "ratio": 5.67,
+        "apca": 73.9,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--fg on --code",
+        "ratio": 15.16,
+        "apca": 95.2,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--mut on --code",
+        "ratio": 5.24,
+        "apca": 70.9,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--faint on --code",
+        "ratio": 3.18,
+        "apca": 54.9,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--acc-ink on --code",
+        "ratio": 5.38,
+        "apca": 70.4,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--g1 mark on --bg",
+        "ratio": 3.48,
+        "apca": 62,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--g1 mark on --card",
+        "ratio": 3.21,
+        "apca": 56.5,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--fg on --g1 tint (#e6f0fa)",
+        "ratio": 15,
+        "apca": 94.5,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--g2 mark on --bg",
+        "ratio": 8.37,
+        "apca": 87.8,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--g2 mark on --card",
+        "ratio": 7.73,
+        "apca": 82.2,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--fg on --g2 tint (#f1e3e4)",
+        "ratio": 13.88,
+        "apca": 89.5,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--g3 mark on --bg",
+        "ratio": 3.61,
+        "apca": 63.3,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--g3 mark on --card",
+        "ratio": 3.33,
+        "apca": 57.8,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--fg on --g3 tint (#f7edde)",
+        "ratio": 14.93,
+        "apca": 94.2,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--g4 mark on --bg",
+        "ratio": 8.29,
+        "apca": 88.3,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--g4 mark on --card",
+        "ratio": 7.65,
+        "apca": 82.7,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--fg on --g4 tint (#ebe5f1)",
+        "ratio": 14.01,
+        "apca": 90.1,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--g5 mark on --bg",
+        "ratio": 3.28,
+        "apca": 59.6,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--g5 mark on --card",
+        "ratio": 3.03,
+        "apca": 54,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--fg on --g5 tint (#e0f3ec)",
+        "ratio": 14.99,
+        "apca": 94.4,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--g0 mark on --bg",
+        "ratio": 5.06,
+        "apca": 75,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--g0 mark on --card",
+        "ratio": 4.67,
+        "apca": 69.4,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--fg on --g0 tint (#ececed)",
+        "ratio": 14.65,
+        "apca": 92.9,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--acc mark on --bg",
+        "ratio": 3.74,
+        "apca": 64.1,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--acc mark on --card",
+        "ratio": 3.45,
+        "apca": 58.6,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--fg on --acc tint (#fae8f5)",
+        "ratio": 14.77,
+        "apca": 93.5,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "light",
+        "what": "--bd hairline on --bg",
+        "ratio": 1.39,
+        "apca": 19,
+        "min": 1.2,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--fg on --bg",
+        "ratio": 15.51,
+        "apca": -92.3,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--mut on --bg",
+        "ratio": 7.69,
+        "apca": -52.8,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--faint on --bg",
+        "ratio": 4.47,
+        "apca": -31.7,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--acc-ink on --bg",
+        "ratio": 12,
+        "apca": -76,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--fg on --card",
+        "ratio": 14.62,
+        "apca": -91.7,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--mut on --card",
+        "ratio": 7.25,
+        "apca": -52.2,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--faint on --card",
+        "ratio": 4.21,
+        "apca": -31.2,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--acc-ink on --card",
+        "ratio": 11.3,
+        "apca": -75.4,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--fg on --code",
+        "ratio": 16.13,
+        "apca": -92.6,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--mut on --code",
+        "ratio": 8,
+        "apca": -53.1,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--faint on --code",
+        "ratio": 4.65,
+        "apca": -32,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--acc-ink on --code",
+        "ratio": 12.47,
+        "apca": -76.3,
+        "min": 4.5,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--g1 mark on --bg",
+        "ratio": 7.13,
+        "apca": -49.8,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--g1 mark on --card",
+        "ratio": 6.71,
+        "apca": -49.2,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--fg on --g1 tint (#192a3d)",
+        "ratio": 11.87,
+        "apca": -89,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--g2 mark on --bg",
+        "ratio": 3.34,
+        "apca": -23.6,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--g2 mark on --card",
+        "ratio": 3.14,
+        "apca": -23.1,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--fg on --g2 tint (#2b181d)",
+        "ratio": 13.66,
+        "apca": -90.9,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--g3 mark on --bg",
+        "ratio": 6.88,
+        "apca": -48.4,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--g3 mark on --card",
+        "ratio": 6.48,
+        "apca": -47.8,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--fg on --g3 tint (#322615)",
+        "ratio": 12,
+        "apca": -89.2,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--g4 mark on --bg",
+        "ratio": 3.39,
+        "apca": -23.5,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--g4 mark on --card",
+        "ratio": 3.19,
+        "apca": -22.9,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--fg on --g4 tint (#211c31)",
+        "ratio": 13.4,
+        "apca": -90.7,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--g5 mark on --bg",
+        "ratio": 7.62,
+        "apca": -52.9,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--g5 mark on --card",
+        "ratio": 7.18,
+        "apca": -52.4,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--fg on --g5 tint (#112f27)",
+        "ratio": 11.7,
+        "apca": -88.8,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--g0 mark on --bg",
+        "ratio": 5.06,
+        "apca": -36,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--g0 mark on --card",
+        "ratio": 4.77,
+        "apca": -35.4,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--fg on --g0 tint (#222529)",
+        "ratio": 12.52,
+        "apca": -89.8,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--acc mark on --bg",
+        "ratio": 12,
+        "apca": -76,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--acc mark on --card",
+        "ratio": 11.3,
+        "apca": -75.4,
+        "min": 3,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--fg on --acc tint (#382e3a)",
+        "ratio": 10.55,
+        "apca": -87.3,
+        "min": 7,
+        "ok": true
+      },
+      {
+        "mode": "dark",
+        "what": "--bd hairline on --bg",
+        "ratio": 1.35,
+        "apca": 0,
+        "min": 1.2,
+        "ok": true
+      }
+    ],
+    "statusMarkContrastWorst": {
+      "active.light": 3.28,
+      "active.dark": 3.34,
+      "superseded.light": 1.67,
+      "superseded.dark": 1.55,
+      "draft.light": 3.28,
+      "draft.dark": 3.34,
+      "unknown.light": 2.14,
+      "unknown.dark": 2.04
+    },
+    "baselineReplaced": "atlas template 1.1.x palette, all-pairs: light FAIL (normal 12.9 pink-orange), dark FAIL (CVD 1.6 pink-green, normal 10.6 ochre-orange)"
+  }
+}

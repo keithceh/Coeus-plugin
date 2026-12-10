@@ -34,10 +34,11 @@ never a crash).
 |---|---|---|---|
 | `project` | string | yes | Display name, header strip |
 | `generated` | string | yes | ISO-8601 date or datetime of this build |
-| `atlas_version` | string | yes | Schema/generator version, `"1.3.0"` for this release |
+| `atlas_version` | string | yes | Schema/generator version, `"1.4.0"` for this release |
 | `sources[]` | array of object | yes | Every mined source. `{kind, path, note?}` where `kind` ∈ `handover \| artefacts_index \| telemetry \| git \| readme \| changelog \| docs \| filesystem \| interview \| user` |
 | `moc` | string | no | Filename of the Master of Content beside `atlas.html`, normally `"atlas_moc.md"`. Its presence is what makes the atlas render a companion-index link in its header strip; omit it and the page renders exactly as it did before 1.2.0 |
 | `toc` | string | no | Filename of the visual table of contents beside `atlas.html`, normally `"atlas_toc.html"`. Its presence is what makes the atlas render a **Contents** link in its header strip; omit it and the page renders exactly as it did before 1.3.0 |
+| `palette` | string | no | Informational: the palette generation this atlas was rendered with, `"phos@1"` since 1.4.0. The template ignores it — colours are the template's, never the data's — it exists so a reader of the JSON knows which spec the outputs were styled against |
 
 `sources[]` is the traceability spine: nothing may appear in `frame`, `map`, or
 `story` that does not trace to a source entry or an `interview`/`user` answer.
@@ -64,7 +65,7 @@ each guardrail links forward to `origin_beat` (R1 contiguity, R4 causality).
 |---|---|---|---|
 | `last_touched` | string | yes | ISO-8601 date of the last real work, not of this build |
 | `position` | string | yes | Where work stopped, in one or two sentences (R13) |
-| `open_threads[]` | array of string | yes | Unresolved questions and half-finished work |
+| `open_threads[]` | array | yes | Unresolved questions and half-finished work. Each entry is a plain string (an **open** thread, as before 1.4.0) or, optionally, `{text, status: "open"|"resolved"}` — the object form exists so a resolved thread can stay on the record and render hollow on the Panorama |
 | `next[]` | array of string | yes | Concrete next actions |
 | `recall_prompt` | string | no | Optional collapsed "before you look, what do you think the current state is?" prompt. Extrapolation — see `design_rules.md` uncertainty flag 7 |
 
@@ -106,7 +107,8 @@ Rules the survey must satisfy before writing this object:
 ## `story` — region ④
 
 ```
-story.beats[] { id, date?, what, why, outcome, type, guardrails[], parent?, branch?, delta? }
+story.beats[] { id, date?, what, why, outcome, type, guardrails[], parent?,
+                branch?, delta?, status?, replaces? }
 ```
 
 | Field | Domain |
@@ -119,6 +121,8 @@ story.beats[] { id, date?, what, why, outcome, type, guardrails[], parent?, bran
 | `parent` | Optional `beats[].id` this beat continues from — draws the causal chain |
 | `branch` | Optional branch label; two beats sharing a `parent` with different `branch` values render as a fork |
 | `date` | Optional. A beat without a date is still a beat; a beat without `why` is a defect |
+| `status` | Optional, 1.4.0+, decision-type beats only: `accepted` · `rejected` · `deferred`. Renders on the Panorama ring as fill — shape, never colour. **Absent means NOT RECORDED**, and the Panorama draws unrecorded and `accepted` identically (solid): only `rejected` (hollow) and `deferred` (half) change the mark, so a reader can never tell silence from acceptance by looking |
+| `replaces` | Optional, 1.4.0+: a `beats[].id` this beat supersedes. The Panorama draws a thin ink arrow between the two ring positions — the plan changed along the way |
 
 Newest beat first in render order. `what → why → outcome` is mandatory: a beat
 reduced to a dated one-liner fails R4 and the Phase-3 checklist.
@@ -193,7 +197,10 @@ always safe — never merge into it, never keep an older copy beside it.
 Sections, in this order:
 
 **1 · Header.** `# <meta.project> — Master of Content`, then the generated date,
-`frame.intent` on one line, and the cross-links back to the visual atlas:
+`frame.intent` on one line, the one-line mechanism claim inherited from the
+retired ToC explainer (1.4.0) — *one JSON is the only place anything is
+recorded; the files beside it are projections of it, regenerated together* —
+and the cross-links back to the visual atlas:
 
 ```
 [Open the atlas](atlas.html) · [Overview](atlas.html#view=overview) ·
@@ -249,6 +256,11 @@ with `origin: not established` where `origin_beat` is `null`.
 
 **6 · Sources mined.** `meta.sources` as `- <kind> — <path>` plus `note` when set.
 
+Wherever a markdown projection reproduces a `now.open_threads` entry, the
+object form lists as its `text` with a `(resolved)` prefix when
+`status: "resolved"` — the same rule the atlas Now region applies; never a
+dumped object.
+
 **7 · Footer.** Verbatim intent, one line:
 
 ```
@@ -287,13 +299,12 @@ Sections, in this order:
 date, `atlas_version`, and the artefact / family / relation counts. A quiet
 evergreen note: regenerated in place, one copy, never versioned.
 
-**2 · Visual explainer.** One small hand-authored inline SVG showing the
-mechanism this page sits in — `atlas.json` *renders* `atlas.html` and *derives*
-the MoC and this page, and this page *links to* every artefact. Labels sit on
-the arrows, there is no legend, and the box for this page is the one element
-carrying a literal accent hue ("you are here"). It orients the reader; it does
-not decorate. `<figure>` + `<figcaption>`, `role="img"` and an `aria-label`
-carrying the same claim.
+**2 · Panorama (the hero).** The whole project as one radial graph — the full
+contract is **§ Panorama** below. It replaces the 1.3.0 four-box ecosystem
+explainer; that figure's one-line mechanism claim ("one JSON, the other files
+are projections of it") now lives in the Master of Content's header text.
+`<figure>` + `<figcaption id>`; the SVG takes `role="group"` +
+`aria-labelledby` naming that caption (§ Panorama, Accessibility).
 
 **3 · Quick links.** Labelled chips, never bare URLs, in three rows: the whole
 pages (`atlas.html`, the MoC, `atlas.json`); the four atlas regions (`#frame`,
@@ -325,10 +336,116 @@ node is reachable both by family and by kind. Omit a kind with no members.
 more it hides non-matching rows and any family left empty. The page is complete
 and readable without it.
 
-Both themes via the three-state token pattern (bare `:root` light palette, a
-`prefers-color-scheme` block guarded with `:root:not([data-theme="light"])`, and
-a `:root[data-theme="dark"]` block), and a print stylesheet that drops the
-filter and lets every card flow.
+Both themes via the **Phos** token blocks (`references/palette.md`) in the
+three-state pattern (bare `:root` light palette, a `prefers-color-scheme` block
+guarded with `:root:not([data-theme="light"])`, and a `:root[data-theme="dark"]`
+block); a header **theme toggle** cycling System → Light → Dark that stamps
+`data-theme` on `<html>` and persists `localStorage["atlas-theme"]` inside
+try/catch — plus a tiny try/catch'd `<head>` script, on this page and on
+`atlas.html`, that applies the stored stamp before first paint so a stored
+theme never flashes; the page renders identically when storage is
+unavailable; and a
+print stylesheet (its token override also carries the `:root[data-theme="dark"]`
+selector so a dark-toggled page still prints light) that drops the filter and
+toggle and lets every card flow.
+
+---
+
+## § Panorama — the ToC hero
+
+The whole project as **one radial graph**, replacing the 1.3.0 box explainer.
+Adapted from a radial session-observability graph (see `design_rules.md`
+§Provenance); what was deliberately *not* borrowed is the always-on edge mesh —
+the 2026-Sep bake-off on this repo's own data showed it occludes itself at hub
+scale.
+
+Derived **entirely from fields that already exist**; the optional 1.4.0 fields
+(`status`, `replaces`, thread objects) only enrich. A pre-1.4.0 `atlas.json`
+renders a complete Panorama. All geometry is **deterministic** — bearings and
+radii computed from `group_order`, `node_order` and stored beat order; never
+force-directed, so the same JSON always draws the same picture (R12). The
+normative reference implementation of this geometry and markup is
+[`references/toc_reference.py`](toc_reference.py): this prose and that file
+must agree, and divergence is a defect — fix whichever is wrong, together.
+
+**The ring — chronology (episodic).** `story.beats`, oldest first, clockwise
+from 12 o'clock, evenly spaced over the sweep. A ~28° notch stays open at 12:
+the chronology runs up to the present, and the NOW sector sits in the gap where
+it arrives. Marks are ink circles (solid); a `failure` beat is hollow with a
+dashed stroke; a `branch` beat carries an outward fork tick; a decision beat's
+optional `status` renders solid (accepted) / hollow (rejected) / half-filled
+(deferred) — shape and weight, never colour. Sparse numbering (beat 1, then
+every 5th) sits just inside the ring. An optional `replaces` draws a thin ink
+arrow between the two ring positions. Beats are `<a>` → `atlas.html#beat-<id>`,
+with date and *what* in the tooltip.
+
+**Inside the ring — artefacts (episodic products).** `map.nodes` in family
+wedges: one wedge per group in `group_order`, clockwise from 12, span
+proportional to member count (small groups keep a minimum), tinted with the
+family's Phos slot (`--gNf`; `hue:null` → `--g0f`). Members sit on one
+concentric arc (≤ 4 members) or two alternating arcs, in `node_order`. Each
+mark keeps the kind corner-radius ladder and the status dash, with the `--st-*`
+opacity companions on the mark only; a `delta` shows as an `--acc` dot. Family
+labels sit at the hub, inside the innermost arc, each with its slot swatch.
+
+**Outside the ring — the semantic layer.** Guardrails are **diamonds** placed
+at their `origin_beat`'s bearing, joined to the beat by a thin always-on
+connector — the one always-on edge class on the figure, because rule-born-here
+is the claim the Panorama exists to show. Two guardrails on one beat fan apart.
+A guardrail with `origin_beat: null` parks beside the NOW notch with no
+connector — an ambient rule, honestly unanchored. Open threads are **squares**
+in the NOW sector (solid = open, hollow = resolved, per the thread object
+form), each → `atlas.html#now`; guardrail diamonds → `atlas.html#guard-<id>`.
+
+**Click targets (every mark is an `<a>`, so the whole figure works with
+scripting off):**
+
+| mark | target |
+|---|---|
+| beat circle | `atlas.html#beat-<id>` |
+| artefact node | `nodes[].link` under the `../` base rule; **without a link**, `atlas.html#ego=<id>` (the atlas opens that node's ego view on load — a 1.4.0 hash route) |
+| guardrail diamond | `atlas.html#guard-<id>` |
+| open-thread square | `atlas.html#now` |
+| stats-strip counts | beats → `#story`, artefacts → `#map`, relations → `#view=list`, guardrails → `#frame`, threads → `#now` |
+
+**Relations draw on demand only.** `map.edges` are not drawn by default;
+hovering or keyboard-focusing an artefact draws that node's edges with their
+verb labels (focus pins them; Escape clears). This is the recorded
+**harmonisation ruling**: the Panorama's job is *navigate + glance*, the
+atlas Map's job is *interrogate relations* — the division of labor that keeps
+either page from re-growing the full-graph hairball.
+
+**Stats strip.** Under the masthead: `N beats · N artefacts · N relations ·
+N guardrails · N open threads`, every count a link (table above). Counts must
+match the JSON — the Phase-3 checklist tests it.
+
+**Caption.** One episodic/semantic passage that also carries the key for
+every encoding that cannot sit on a mark (R1 still prefers labels at marks
+where feasible): hollow/half decision fills, the dashed `replaces` arc —
+which is visually distinct from the solid guardrail connectors by dash and
+curvature — the magenta delta dots, hollow resolved squares, the status
+dash/fade treatments and the corner-radius kind ladder. Tight prose, never a
+legend table. It closes with the interpretation disclaimer, set in `--mut`
+(never `--faint` — it must be read): *the semantic layer — and the beat
+summaries, types and statuses — are the model's interpretation of mined
+sources, not ground truth.* The disclaimer is not optional; it is the atlas
+truthfulness rule applied to a picture.
+
+**Accessibility.** The `<svg>` carries `role="group"` with `aria-labelledby`
+pointing at the `<figcaption>` — not `role="img"`, which would flatten the
+figure's real links away from assistive tech. Every `<a>` keeps its own
+`<title>`.
+
+**Narrow viewports.** Below 600px the figure pans sideways at a readable
+minimum width rather than shrinking its labels. Known limitation, revisit
+v1.5: on touch, tapping a node navigates — relations stay hover/focus-only,
+so a touch-only reader reaches relations through the atlas Map views.
+
+**Scale.** Sized for the readability budget (25–35 nodes, Phase 1): at ~27
+artefacts / ~14 beats / ~6 guardrails everything is labelled and clickable.
+The first thing to degrade past that is interior node labels in the largest
+family; past ~45 nodes or ~30 beats, regroup or trim (R6) rather than shrink
+the type.
 
 ---
 
@@ -339,7 +456,7 @@ filter and lets every card flow.
   "meta": {
     "project": "Kestrel Field Review",
     "generated": "2026-09-01",
-    "atlas_version": "1.3.0",
+    "atlas_version": "1.4.0",
     "moc": "atlas_moc.md",
     "toc": "atlas_toc.html",
     "sources": [

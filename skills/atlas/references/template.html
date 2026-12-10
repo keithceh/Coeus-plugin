@@ -5,48 +5,127 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Atlas</title>
 <!--
-  Coeus atlas render shell v1.3.0 — self-contained by contract.
+  Coeus atlas render shell v1.4.0 — self-contained by contract.
   No external scripts, stylesheets, fonts, images, or network fetches of any
   kind — inline CSS and JS only, so the Phase-3 containment grep stays clean.
   The generator copies this file and replaces the marked injection point below
   with the contents of Outputs/atlas.json. Nothing else is edited.
   Injection safety: the JSON must not contain the literal sequence </script>.
 -->
+<script>
+/* Runs before first paint so a stored theme choice never flashes the other
+   theme. Tiny, try/catch'd, inert without storage; the header toggle applies
+   the same attribute later (idempotent). */
+try{var t=localStorage.getItem('atlas-theme');
+if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}
+</script>
 <style>
-:root{
-  --bg:#ffffff; --fg:#1a1c22; --mut:#5c6270; --acc:#b07d00; --card:#f4f5f8;
-  --bd:#d8dbe3; --code:#eef0f4; --dim:0.18; --pin-parent:#1f6fd0; --pin-child:#d1651a;
-  --shadow:0 1px 2px rgba(0,0,0,.10); --scrim:rgba(20,22,28,.42);
-  /* ---- group palette: a FIXED, VALIDATED five-slot categorical set ----
-     Slots are assigned by layout.group_order POSITION, never by a hue angle
-     in the data. Both modes are selected sets, not one flipped into the
-     other. Validated on the adjacent pairlist against these surfaces: worst
-     adjacent CVD dE 9.1 light / 8.4 dark, normal-vision dE 19.6 / 19.3.
-     Colour is never the only channel — kind keeps its corner radius and
-     status keeps its border dash, so the map still reads in monochrome. */
-  --g1:#2a78d6; --g2:#eb6834; --g3:#1baf7a; --g4:#eda100; --g5:#e87ba4;
-  --g1f:rgba(42,120,214,.13); --g2f:rgba(235,104,52,.13); --g3f:rgba(27,175,122,.13);
-  --g4f:rgba(237,161,0,.13);  --g5f:rgba(232,123,164,.13);
+/* ===== Phos 1.0.0 — the atlas palette (canonical spec: references/palette.md) =====
+   Five group hues at one chroma per mode, two lightness tiers, so EVERY pair
+   separates under protan/deutan simulation; validated adjacent AND all-pairs in
+   both modes (see palette.md §Validation). Slots are assigned by FROZEN
+   layout.group_order position — never compacted over neutral groups, never
+   cycled, never derived from data. --acc is the one reserved signal (delta,
+   hit/focus, active view); text wearing the accent hue uses --acc-ink. Colour
+   is never the only channel: kind keeps its corner radius, status keeps its
+   dash (--st-* opacity/ink are companions on the mark, never the signal). */
+:root {
+  color-scheme: light;
+  --bg:      #ffffff;  /* oklch(1.000 0.000 none) */
+  --card:    #f4f6f8;  /* oklch(0.972 0.003 247.9) */
+  --code:    #eef0f4;  /* oklch(0.955 0.006 264.5) */
+  --bd:      #d6dbe3;  /* oklch(0.890 0.012 259.8) */
+  --fg:      #161b22;  /* oklch(0.220 0.016 256.8) */
+  --mut:     #5d646e;  /* oklch(0.501 0.018 257.2) */
+  --faint:   #81878f;  /* oklch(0.621 0.014 255.5) */
+  --acc:     #d64fb1;  /* oklch(0.639 0.200 340.1) */
+  --acc-ink: #aa2b8a;  /* oklch(0.520 0.190 340.1) */
+  --g1:      #3f8dda;  /* oklch(0.631 0.139 250.8) */
+  --g2:      #902632;  /* oklch(0.440 0.141 19.0) */
+  --g3:      #c17501;  /* oklch(0.630 0.140 66.1) */
+  --g4:      #623a91;  /* oklch(0.440 0.139 302.2) */
+  --g5:      #0da26b;  /* oklch(0.630 0.140 160.0) */
+  --g0:      #6a6f76;  /* oklch(0.540 0.013 256.7) */
+  --g1f:     rgba(63,141,218,0.13);
+  --g2f:     rgba(144,38,50,0.13);
+  --g3f:     rgba(193,117,1,0.13);
+  --g4f:     rgba(98,58,145,0.13);
+  --g5f:     rgba(13,162,107,0.13);
+  --g0f:     rgba(106,111,118,0.13);
+  --dim:      0.18;
+  --shadow:   0 1px 2px rgba(0,0,0,.10);
+  --scrim:    rgba(20,22,28,.42);
+  --st-active-dash: none; --st-active-op: 1; --st-active-ink: var(--fg);
+  --st-superseded-dash: 7 4; --st-superseded-op: 0.45; --st-superseded-ink: var(--mut);
+  --st-draft-dash: 2 3; --st-draft-op: 1; --st-draft-ink: var(--fg);
+  --st-unknown-dash: 9 3 2 3; --st-unknown-op: 0.65; --st-unknown-ink: var(--mut);
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0f1116; --fg:#e6e7ea; --mut:#9aa0a6; --acc:#f4b400; --card:#161922;
-    --bd:#262a36; --code:#0b0d12; --dim:0.16; --pin-parent:#7cb1ff; --pin-child:#ff9e5e;
-    --shadow:0 1px 2px rgba(0,0,0,.45); --scrim:rgba(0,0,0,.60);
-    --g1:#3987e5; --g2:#d95926; --g3:#199e70; --g4:#c98500; --g5:#d55181;
-    --g1f:rgba(57,135,229,.18); --g2f:rgba(217,89,38,.18); --g3f:rgba(25,158,112,.18);
-    --g4f:rgba(201,133,0,.18);  --g5f:rgba(213,81,129,.18);
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg:      #0d1014;  /* oklch(0.172 0.010 255.7) */
+    --card:    #13171e;  /* oklch(0.204 0.015 261.6) */
+    --code:    #080a0d;  /* oklch(0.144 0.007 256.9) */
+    --bd:      #252c35;  /* oklch(0.290 0.019 254.8) */
+    --fg:      #e5e8ec;  /* oklch(0.930 0.006 255.5) */
+    --mut:     #a0a5ac;  /* oklch(0.720 0.012 256.7) */
+    --faint:   #767b82;  /* oklch(0.581 0.012 256.7) */
+    --acc:     #feb8e6;  /* oklch(0.861 0.099 339.9) */
+    --acc-ink: #feb8e6;  /* oklch(0.861 0.099 339.9) */
+    --g1:      #4ea2f8;  /* oklch(0.699 0.151 251.3) */
+    --g2:      #b23e48;  /* oklch(0.530 0.150 18.9) */
+    --g3:      #dc8818;  /* oklch(0.699 0.150 65.8) */
+    --g4:      #7d52b3;  /* oklch(0.531 0.150 302.0) */
+    --g5:      #23ba7d;  /* oklch(0.700 0.150 159.9) */
+    --g0:      #7f848b;  /* oklch(0.611 0.012 256.7) */
+    --g1f:     rgba(78,162,248,0.18);
+    --g2f:     rgba(178,62,72,0.18);
+    --g3f:     rgba(220,136,24,0.18);
+    --g4f:     rgba(125,82,179,0.18);
+    --g5f:     rgba(35,186,125,0.18);
+    --g0f:     rgba(127,132,139,0.18);
+    --dim:      0.16;
+    --shadow:   0 1px 2px rgba(0,0,0,.45);
+    --scrim:    rgba(0,0,0,.60);
   }
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:      #0d1014;  /* oklch(0.172 0.010 255.7) */
+  --card:    #13171e;  /* oklch(0.204 0.015 261.6) */
+  --code:    #080a0d;  /* oklch(0.144 0.007 256.9) */
+  --bd:      #252c35;  /* oklch(0.290 0.019 254.8) */
+  --fg:      #e5e8ec;  /* oklch(0.930 0.006 255.5) */
+  --mut:     #a0a5ac;  /* oklch(0.720 0.012 256.7) */
+  --faint:   #767b82;  /* oklch(0.581 0.012 256.7) */
+  --acc:     #feb8e6;  /* oklch(0.861 0.099 339.9) */
+  --acc-ink: #feb8e6;  /* oklch(0.861 0.099 339.9) */
+  --g1:      #4ea2f8;  /* oklch(0.699 0.151 251.3) */
+  --g2:      #b23e48;  /* oklch(0.530 0.150 18.9) */
+  --g3:      #dc8818;  /* oklch(0.699 0.150 65.8) */
+  --g4:      #7d52b3;  /* oklch(0.531 0.150 302.0) */
+  --g5:      #23ba7d;  /* oklch(0.700 0.150 159.9) */
+  --g0:      #7f848b;  /* oklch(0.611 0.012 256.7) */
+  --g1f:     rgba(78,162,248,0.18);
+  --g2f:     rgba(178,62,72,0.18);
+  --g3f:     rgba(220,136,24,0.18);
+  --g4f:     rgba(125,82,179,0.18);
+  --g5f:     rgba(35,186,125,0.18);
+  --g0f:     rgba(127,132,139,0.18);
+  --dim:      0.16;
+  --shadow:   0 1px 2px rgba(0,0,0,.45);
+  --scrim:    rgba(0,0,0,.60);
+}
+
 /* One class per slot; .gsN is the reserved neutral for a "hue": null group.
    Everything downstream reads --gs / --gf and never a raw colour. */
 .gs1{--gs:var(--g1);--gf:var(--g1f)} .gs2{--gs:var(--g2);--gf:var(--g2f)}
 .gs3{--gs:var(--g3);--gf:var(--g3f)} .gs4{--gs:var(--g4);--gf:var(--g4f)}
-.gs5{--gs:var(--g5);--gf:var(--g5f)} .gsN{--gs:var(--mut);--gf:var(--code)}
+.gs5{--gs:var(--g5);--gf:var(--g5f)} .gsN{--gs:var(--g0);--gf:var(--g0f)}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
   font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-a{color:var(--acc)}
+a{color:var(--acc-ink)}
 button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);
   border-radius:6px;padding:3px 9px;cursor:pointer}
 button:hover{border-color:var(--acc)}
@@ -103,12 +182,12 @@ details.card>.detail{padding:0 10px 9px;font-size:14px;border-top:1px solid var(
 .badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;
   border:1px solid var(--bd);background:var(--code);color:var(--mut);margin:0 4px 3px 0;
   cursor:pointer;line-height:1.5}
-.badge.guard{border-style:dashed;border-color:var(--acc);color:var(--fg)}
+.badge.guard{border-style:dashed;border-color:var(--mut);color:var(--fg)}
 .badge.type{cursor:default;border-style:solid}
 .badge.type.fork{border-left:3px solid var(--fg)}
 .badge.type.failure{border-bottom:2px solid var(--fg)}
 .badge.type.decision{border-top:2px solid var(--fg)}
-.badge.delta{border-style:double;border-width:3px;color:var(--fg);cursor:default}
+.badge.delta{border-style:double;border-width:3px;border-color:var(--acc);color:var(--fg);cursor:default}
 
 /* ---------- story ---------- */
 ol.beats{list-style:none;margin:0;padding:0}
@@ -236,7 +315,9 @@ rect.mverbbg{fill:var(--bg);stroke:var(--bd);stroke-width:.8;rx:3}
 
 /* ---------- print: List is the print form ---------- */
 @media print{
-  :root{--bg:#fff;--fg:#000;--card:#fff;--bd:#999;--mut:#333;--dim:1}
+  /* must outweigh :root[data-theme="dark"] so a dark-toggled page still prints light */
+  :root,:root[data-theme="dark"]{--bg:#fff;--fg:#000;--card:#fff;--bd:#999;--mut:#333;--dim:1;
+    --code:#fff;--faint:#555;--acc:#000;--acc-ink:#000}
   body{font-size:11pt}
   header .tools,.mapbar,.maphint,.viewbar,#scrim,.overlay{display:none !important}
   main{display:block;padding:0}
@@ -261,6 +342,8 @@ local file to read it.</div></noscript>
   <div class="tools">
     <input id="q" type="search" placeholder="Search (2+ chars)" aria-label="Search the atlas">
     <button id="clr" type="button">Clear</button>
+    <button id="themebtn" type="button" aria-live="polite"
+            title="Cycle theme: System, Light, Dark">Theme: system</button>
   </div>
   <h1 id="title">Project Atlas</h1>
   <p id="intent"></p>
@@ -433,7 +516,11 @@ const ATLAS = /*__ATLAS_DATA__*/{};
     var p = el('p', null, txt(now.position, 'Not established.')); p.style.margin = '0';
     b.appendChild(p);
     b.appendChild(el('div', 'muted', 'last touched ' + txt(now.last_touched, '?')));
-    b.appendChild(el('h3', null, 'Open threads')); list(b, now.open_threads, 'None recorded.');
+    b.appendChild(el('h3', null, 'Open threads'));
+    // 1.4.0: an entry is a plain string (open) or {text, status:"open"|"resolved"}; never dump the object
+    list(b, (now.open_threads || []).map(function (t) {
+      return (t && typeof t === 'object') ? (t.status === 'resolved' ? '(resolved) ' : '') + txt(t.text) : t;
+    }), 'None recorded.');
     b.appendChild(el('h3', null, 'Next')); list(b, now.next, 'None recorded.');
   })();
 
@@ -512,16 +599,20 @@ const ATLAS = /*__ATLAS_DATA__*/{};
     return (groupById[gid] || {}).label || (gid === '__ungrouped__' ? 'Ungrouped' : gid);
   }
 
-  /* ---- palette: FIXED validated slots, assigned by group_order POSITION ----
-     layout.hues numeric values are advisory and ignored; only an explicit null
-     still means anything (this group is deliberately neutral). Past the five
-     validated slots a group goes neutral rather than take an invented sixth
-     hue — the review checklist catches that as a grouping defect. */
-  var hues = layout.hues || {}, SLOTS = 5, slotOf = {}, used = 0;
-  gOrder.forEach(function (gid) {
+  /* ---- palette: Phos slots keyed to FROZEN group_order position ----
+     A group's slot is its 1-based INDEX in group_order, not its rank among
+     non-neutral groups: a neutral group consumes its position (its slot simply
+     goes unworn). Compacting over neutrals would repaint every later group the
+     moment an earlier one is nulled or removed — colour must follow the group
+     (Phos rule 3, R12). layout.hues numeric values are advisory and ignored;
+     only an explicit null means anything (deliberately neutral → --g0). Past
+     position five a group is neutral rather than wearing an invented sixth
+     hue — the review checklist reads that as a grouping defect. */
+  var hues = layout.hues || {}, SLOTS = 5, slotOf = {};
+  gOrder.forEach(function (gid, idx) {
     var declared = Object.prototype.hasOwnProperty.call(hues, gid) ? hues[gid] : undefined;
-    if (declared === null || gid === '__ungrouped__') { slotOf[gid] = 0; return; }
-    slotOf[gid] = (used < SLOTS) ? ++used : 0;
+    var pos = idx + 1;
+    slotOf[gid] = (declared === null || gid === '__ungrouped__' || pos > SLOTS) ? 0 : pos;
   });
   function slotCls(gid) { return slotOf[gid] ? 'gs' + slotOf[gid] : 'gsN'; }
   function paint(elm, gid, base) {
@@ -585,6 +676,13 @@ const ATLAS = /*__ATLAS_DATA__*/{};
     if (st === 'superseded') return '7 4';
     if (st === 'draft') return '2 3';
     if (st === 'unknown') return '9 3 2 3';
+    return null;
+  }
+  // Phos companions: the dash is the signal; opacity makes it readable at a
+  // glance. Applied to the MARK only — labels keep full ink contrast.
+  function statusOp(st) {
+    if (st === 'superseded') return '0.45';
+    if (st === 'unknown') return '0.65';
     return null;
   }
   function arrowDefs(defs, list) {
@@ -677,7 +775,7 @@ const ATLAS = /*__ATLAS_DATA__*/{};
       var g = sv('g', { class: cls });
       g.appendChild(paint(sv('rect', {
         x: x, y: y, width: CW, height: CH, rx: kindShape(nd.kind),
-        'stroke-dasharray': statusDash(nd.status)
+        'stroke-dasharray': statusDash(nd.status), opacity: statusOp(nd.status)
       }), gidOf(nd), 'mbox'));
       var t1 = sv('text', { class: 'mlbl', x: x + 9, y: y + 15 });
       t1.textContent = clip(txt(nd.label, nd.id), 32) + (nd.delta ? ' •' : ''); g.appendChild(t1);
@@ -1004,7 +1102,15 @@ const ATLAS = /*__ATLAS_DATA__*/{};
     if (m && VIEWS.indexOf(m[1]) >= 0) return m[1];
     return null;
   }
+  // `#ego=<node id>` deep-links a node's ego view (the Panorama and the MoC
+  // link linkless nodes this way). Unknown ids are ignored, never an error.
+  function egoFromHash(h) {
+    var m = /^#ego=(.+)$/.exec(h || '');
+    return (m && byId[decodeURIComponent(m[1])]) ? decodeURIComponent(m[1]) : null;
+  }
   function applyHash(scroll) {
+    var eid = egoFromHash(location.hash);
+    if (eid) { openEgo(eid); return true; }
     var v = viewFromHash(location.hash);
     if (!v) return false;
     setView(v);
@@ -1035,6 +1141,8 @@ const ATLAS = /*__ATLAS_DATA__*/{};
   // on screen is a no-op, so the echo from our own publishHash cannot re-scroll
   // the page and no pending flag can swallow a real navigation.
   window.addEventListener('hashchange', function () {
+    var eid = egoFromHash(location.hash);
+    if (eid) { openEgo(eid); return; }
     var v = viewFromHash(location.hash);
     if (!v || v === curView) return;
     setView(v);
@@ -1043,6 +1151,30 @@ const ATLAS = /*__ATLAS_DATA__*/{};
   });
   setView('overview');
   applyHash(false);
+
+  /* ---- theme toggle: System → Light → Dark ----
+     Stamps data-theme on <html>; the Phos token blocks do the rest. The stored
+     choice is a convenience only — storage can throw (private windows, blocked
+     site data) and the page must render identically without it. */
+  (function () {
+    var btn = document.getElementById('themebtn');
+    var MODES = ['system', 'light', 'dark'];
+    function read() {
+      try { var v = localStorage.getItem('atlas-theme'); return MODES.indexOf(v) > 0 ? v : 'system'; }
+      catch (err) { return 'system'; }
+    }
+    function apply(mode) {
+      if (mode === 'system') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      btn.textContent = 'Theme: ' + mode;
+    }
+    btn.addEventListener('click', function () {
+      var next = MODES[(MODES.indexOf(read()) + 1) % MODES.length];
+      try { localStorage.setItem('atlas-theme', next); } catch (err) {}
+      apply(next);
+    });
+    apply(read());
+  })();
 
   /* ---- search: >=2 chars, and it means something different in each view ----
      Overview has no node marks to highlight, so a hit opens the node's ego

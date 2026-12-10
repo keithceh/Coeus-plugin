@@ -2,7 +2,7 @@
 
 > One page, every skill, in plain language. What each one is, when it fires, and what you get back. Organized by family. Frontmatter in each `skills/<name>/SKILL.md` is canonical for triggers; this page is canonical for *understanding*.
 
-**19 skills · 6 families · Tier model:** Tier 1 = standalone nano-skill · Tier 2 = cluster/combo · Tier 3 = meta.
+**22 skills · 6 families · Tier model:** Tier 1 = standalone nano-skill · Tier 2 = cluster/combo · Tier 3 = meta.
 
 ---
 
@@ -16,7 +16,7 @@ The reasoning engines. Everything here exists to stop a bad commitment before it
 Seven simulated frontier-model voices (ChatGPT, Grok, Claude, Perplexity, DeepSeek, Le Chat, Gemini) debate your decision through four phase-gated rounds: Socratic clarification, a roadmap you must explicitly approve, tri-team red-teaming (3/2/2 factions, re-randomized every round), and a 6-month failure premortem. Delivers `Final_Plan.md` + `Premortem_Report.md`, with an opt-in consolidated Word document. Use when the stakes outgrow a single-pass answer.
 
 ### ep-council — the E&P deal killer
-`/coeus:ep-council` · v1.10 · Tier 1
+`/coeus:ep-council` · v1.12 · Tier 1
 
 The domain-specific sibling: nine supermajors (BP through Occidental), each ground-truthed against primary-source research, stress-test any upstream opportunity — block, well, farm-in, FID, JV, divestment. A Strategy Gate locks your strategy before red-teaming begins; a 14-trap screen (T0–T13) catches the institutional failure modes that killed real deals — peak-price entry, acquisition leverage, duration drift, megaproject overrun. Nine named votes close every session.
 
@@ -39,6 +39,21 @@ Model-aware prompt crafting for Claude, ChatGPT, o-series, Gemini, image and vid
 `/coeus:caveman` · tracks [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) · Tier 1
 
 Ultra-compressed response mode — measured ~65% output-token cut with full technical accuracy. Six intensity levels from lite to classical-Chinese wenyan-ultra. Auto-clarity drops compression for security warnings and destructive-action confirmations. Synced weekly from upstream. Covered in: [Morpheus Pipeline →](Morpheus-Pipeline.md)
+
+### tldr — the 10-second decision block
+`/coeus:tldr` · v1.0 · Tier 1
+
+The anti-summary. The work above the line stays at full depth — that is how the model gets the answer right — but every reply ends with a horizontal rule and a bottom line readable alone in 10 seconds: a full-word heading, one visual or table (never a paragraph), what you now have, up to three changeable judgment calls, every failure, and one decision (`Your call / My pick / Or`, or a single `Next:`). Stacks with caveman: caveman owns the voice above the line, tldr the block below it. Re-implemented from Ruben Hassid's published "tldr:" prompt (How to AI, 2026-11-27). Deep dive: [tldr →](TLDR.md)
+
+### perspective — go wide, then attack every angle
+`/coeus:perspective` · v1.2 · Tier 1
+
+The step before a decision. Lists every angle on a business, product, plan or policy through an ordered set of lenses — by default humanity, then society, then industry — red-teams each angle on its own terms (attribution, counterfactual, scale, inversion, lens order, evidence), then tests the lenses the frame leaves out and names who loses. You get one self-contained visual page built to atlas design rules — a target figure where every angle is a mark whose shape is its verdict, the three angles that carry weight, lens conflicts as labelled arrows, then the full map — readable at a glance and in full within 10 minutes. It never says proceed or stop — the councils do that. Deep dive: [Perspective →](Perspective.md)
+
+### value — the value staircase
+`/coeus:value` · v1.0 · Tier 1
+
+"If we add these things, in this order, is it worth it — and where should we stop?" Prices a business as a staircase: each added service, feature or segment is one stair, shown as what it adds to net present value in weak, middle and strong markets, with and without the owner's time charged. You get one visual page — the answer, a waterfall, the staircase by market, three weighted strategies with a gate, a DCF, stated confidence and add-on revenue ideas — plus a formula-driven workbook, both built from one JSON file. Every number carries its basis; the skill never says whether to proceed. Deep dive: [Value →](Value.md)
 
 ### plugin-creator — the autobot transformer
 `/coeus:plugin-creator` · v1.0 · Tier 1
@@ -86,9 +101,9 @@ Extracts a complete figure and table inventory from a DOCX into a two-sheet xlsx
 Kickoff, resume, handover, audit, close — the discipline that lets a project survive session boundaries. Three core files (handover, artefacts index, telemetry log) created once at kickoff and updated in place forever; resume renames the handover to `<task>_handover_note.md` and re-links references.
 
 ### atlas — the project, at a glance
-`/coeus:atlas` · v1.3 · Tier 1 · deps: project-lifecycle (reads), llm-council (gated review)
+`/coeus:atlas` · v1.4 · Tier 1 · deps: project-lifecycle (reads), llm-council (gated review)
 
-Mines a project — lifecycle files, git repo, document folder, or a six-question interview — into four evergreen outputs, created once and updated in place forever: a self-contained offline HTML atlas (Frame / Now / Map / Story; the Map opens as a group-level Overview with drill-in to per-node ego views, plus List and Grid toggles), a markdown Master-of-Content for link-based navigation, and a visual Contents hub (`atlas_toc.html`) — a clickable table of contents linking every artefact, with an inline SVG explainer of how the outputs relate and quick links into every region and view. Causal history with forks and guardrail badges; never invents topology; unknowns render as marked placeholders. Deep dive: [Atlas →](Atlas.md)
+Mines a project — lifecycle files, git repo, document folder, or a six-question interview — into four evergreen outputs, created once and updated in place forever: a self-contained offline HTML atlas (Frame / Now / Map / Story; the Map opens as a group-level Overview with drill-in to per-node ego views, plus List and Grid toggles), a markdown Master-of-Content for link-based navigation, and a visual Contents hub (`atlas_toc.html`). From v1.4 the Contents hub opens on a Panorama — a deterministic radial graph: the story as a chronology ring, artefacts inside clustered by family, guardrail diamonds outside tied to their origin beats, open threads in a NOW sector, every node clickable, relations drawn only on hover or selection. Colour comes from the Phos 1.0.0 palette, validated colour-blind-safe for every pair of groups in both modes. Causal history with forks and guardrail badges; never invents topology; unknowns render as marked placeholders. Deep dive: [Atlas →](Atlas.md)
 
 ### evergreen-artefacts — evergreen publishing
 `/coeus:evergreen-artefacts` · v1.0 · Tier 1
@@ -123,9 +138,9 @@ Direct file operations on a plain-text Obsidian vault — read, search, create, 
 ## Meta
 
 ### coeus-router — the skill selector
-`/coeus:router` · v1.7 · Tier 3 · routes to all of the above
+`/coeus:router` · v1.9 · Tier 3 · routes to all of the above
 
-Reads your intent, gates it (BYPASS / NO ROUTE / PROCEED), picks the family, picks the skill, and *launches it* in the same response. Sequential cross-family requests route the first task and name the handoff. Three-tier confidence fallback — it clarifies once or says "no route" rather than guess. Behaviour pinned by a 31-case golden set; examined by seer.
+Reads your intent, gates it (BYPASS / NO ROUTE / PROCEED), picks the family, picks the skill, and *launches it* in the same response. Sequential cross-family requests route the first task and name the handoff. Three-tier confidence fallback — it clarifies once or says "no route" rather than guess. Behaviour pinned by a 38-case golden set; examined by seer.
 
 ---
 
@@ -133,7 +148,7 @@ Reads your intent, gates it (BYPASS / NO ROUTE / PROCEED), picks the family, pic
 
 ```
 decision   llm-council · ep-council · the-architect · morpheus
-           prompt-master · caveman · plugin-creator · seer
+           prompt-master · caveman · tldr · plugin-creator · seer
 writing    minto
 tools      ooxml-repair · ooxml-fields · docx-inventory
            project-lifecycle · atlas · evergreen-artefacts · keymaker

@@ -1,0 +1,30 @@
+{
+ "title": "Tool library app: value staircase (invented example)",
+ "byline": "Coeus example | invented subject | not a real business",
+ "author": "Coeus example",
+ "question": "If we add services to the booking app, does it become a viable business?",
+ "answer": "Yes, on cash: two cheap services turn it positive even in a weak market. The council module and the data product pay only in a stronger market, so build them behind a gate. Charge the owner's time and the weak case stays negative.",
+ "currency": "$", "years": 6, "discount": 0.15, "tax": 0.2, "exit_multiple": 3.0,
+ "entry_cost": 40000, "owner_time": 30000,
+ "planning_case": 0, "gate_after": "S2",
+ "cases": [
+  {"name": "Weak", "mult": 0.5, "weight": 0.5, "needs": "75 of about 300 libraries pay by year 6", "for": "Matches sign-ups so far", "against": "A national association is promoting shared tools"},
+  {"name": "Middle", "mult": 0.75, "weight": 0.35, "needs": "About 110 libraries pay", "for": "Two councils have asked for a demo", "against": "No council has paid yet"},
+  {"name": "Strong", "mult": 1.0, "weight": 0.15, "needs": "150 libraries pay: half of all that exist", "for": "Possible with association backing", "against": "Never achieved by a comparable tool"}
+ ],
+ "steps": [
+  {"id": "S0", "name": "Booking app as it is", "short": "App as is", "revenue": [12000,12000,12000,12000,12000,12000], "scales_with_market": false, "cost": [18000,18000,18000,18000,18000,18000], "confidence": 0.9, "basis": "Current subscriptions and hosting bills"},
+  {"id": "S1", "name": "Deposits and reminders", "short": "Deposits", "requires": ["S0"], "revenue": [20000,45000,70000,95000,120000,140000], "cost": [10000,20000,20000,22000,22000,24000], "cost_pct": 0.1, "oneoff": [15000,0,0,0,0,0], "confidence": 0.65, "basis": "Planning assumption: price times libraries on the base path"},
+  {"id": "S2", "name": "Volunteer training days", "short": "Training", "requires": ["S1"], "revenue": [5000,15000,25000,30000,35000,40000], "cost_pct": 0.4, "confidence": 0.55, "basis": "Planning assumption; one comparable course price found"},
+  {"id": "S3", "name": "Council reporting module", "short": "Council module", "requires": ["S1"], "revenue": [0,10000,40000,70000,100000,130000], "cost": [0,45000,48000,50000,52000,54000], "oneoff": [0,30000,0,0,0,0], "confidence": 0.3, "basis": "Planning assumption; no council has paid"},
+  {"id": "S4", "name": "Lending data product", "short": "Data product", "requires": ["S3"], "revenue": [0,0,0,15000,30000,50000], "cost": [0,0,10000,24000,25000,26000], "confidence": 0.15, "basis": "Planning assumption; needs borrowers' consent"}
+ ],
+ "evidence": [
+  {"fact": "About 300 tool libraries exist nationally.", "source": "Invented for this example", "reading": "The ceiling is low; the Strong case needs half of them."}
+ ],
+ "addons": [
+  {"idea": "Set-up service for new libraries", "built_on": "S1", "payer": "Councils", "size": "$2,000-5,000 each", "confidence": "Medium", "test": "Offer it to the two councils that asked for a demo", "risk": "Uses the owner's time"}
+ ],
+ "change": ["A council signing a paid pilot.", "Sign-ups in the next two quarters.", "The real cost of the council module build."],
+ "limits": "Every number in this example is invented to show the format."
+}

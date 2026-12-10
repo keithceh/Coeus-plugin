@@ -102,6 +102,7 @@ The Green Team runs the full T0–T13 trap screen. Each trap is reported as CLEA
 | T10 — Duration Drift | CLEAR | Organic reinvestment funded first |
 | T11 — Megaproject Overrun | CLEAR | Exploration phase — below FID scope; re-screen at development sanction |
 | T12 — Peak-Price Entry | CLEAR | Farm-in priced on carried exploration cost, not the strip |
+| T13 — Sovereign Seizure | CLEAR | Namibia: no prior expropriation, no unpaid NOC receivables; title held directly, not via a revocable third-country licence |
 
 **Your action:** Respond to active traps before Round 2 begins.
 
