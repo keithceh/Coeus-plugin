@@ -204,7 +204,6 @@ was deliberately left behind:
 | Typed JSON intermediate → validation gate → one portable HTML file | **archify** (tt-a1i/archify) | Same extract-then-render split the house `dug_binary` pipeline already uses |
 | "Truthful interaction" — refuse to invent topology; curated grouping instead of force-directed physics | **archify** | Becomes the Phase-1 hard rule and the deterministic layered layout in `template.html` |
 | Delta / before-after receipts on refresh | **archify** (Architecture Delta) | Becomes `delta: new\|changed` markers |
-| `finalize`-style real-browser delivery gate with a pass/fail receipt | **archify** (tt-a1i/archify, Apache-2.0; read at commit `e49d268`, 2026-Dec-12) | Becomes `scripts/browser_check.mjs` (1.5.0). Pattern only: the code is Coeus's own, written against this template's DOM. Not borrowed: archify's update check on every run, its proactive page offers, its 26 MB Node toolchain |
 | Expandable card detail levels; superseded/stale status; provenance chips | **thoughtdag** (chenxiachan/thoughtdag) | Semantic-zoom tiers adapted to R15 (summarised-and-expandable, never hidden). Its manual-workbench model and React Flow dependency were not borrowed |
 | Deterministic facts first, semantic summary second; incremental refresh touching only what changed; layer colour-coding | **Understand-Anything** (Egonex-AI) | Colour-coding held to R10's ≤5 hues. Its 7-agent pipeline and dashboard build were not borrowed |
 | Stable spatial hierarchy as the organizing metaphor; session transcripts as a minable source for Story | **mempalace** (MemPalace/mempalace) | Justified via spatial constancy (R12), **not** memory-palace claims. Its benchmark and popularity claims are credibly challenged in a public audit — do not cite them; the design idea stands on its own |
@@ -249,10 +248,6 @@ Map views (all three render from the one model):
       bypass pointer capture, so they pass while a human's click does nothing —
       the v1.2.0 pan-capture bug (pointer captured on pointerdown retargets the
       click to the wrapper; capture must wait for real drag movement).*
-- [ ] **Browser gate PASS** — `scripts/browser_check.mjs` exits 0 on this
-      `Outputs/` (1.5.0). The gate is the mechanical form of the Map, drill-in,
-      Panorama and self-containment items here; it does not replace reading the
-      page. Exit 2 (UNAVAILABLE) is reported as "not run", never as a pass.
 - [ ] No full node-link graph and no in-place group expansion. *Rationale: an
       expansion that contains a hub's targets reproduces exactly the full-graph
       occlusion it was meant to escape — established empirically on this repo's
@@ -262,10 +257,6 @@ Panorama (ToC hero — contract in schema.md § Panorama):
 
 - [ ] The ring is chronological — oldest beat at the top, clockwise, evenly
       spaced — and every beat mark is clickable (`#beat-<id>`).
-- [ ] Drawn relation edges never take the pointer (`#pn-edges` has
-      `pointer-events:none`): a real hover leaves the node itself under the
-      cursor, so the hover does not flicker and the click still lands. *Caught
-      by the 1.5.0 browser gate on its first run.*
 - [ ] Every mark on the figure is a plain `<a>`: beats, artefact nodes (to
       `nodes[].link`, else `#ego=<id>`), guardrail diamonds, thread squares —
       the whole figure navigates with scripting off.

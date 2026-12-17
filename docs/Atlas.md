@@ -2,7 +2,7 @@
 
 > Renders any project — codebase, report, deal, vault, field study — as one self-contained interactive HTML file a reader can open cold and understand at a glance: intent, scope, artifact map, causal history, guardrails, re-entry state.
 
-**Version:** 1.5.0 (current) | **Triggers:** `/coeus:atlas` · `"project atlas"` · `"project map"` · `"project at a glance"` · `"visualise this project"` · `"visualize this project"` · `"explain this project visually"` · `"map my project"`
+**Version:** 1.4.0 (current) | **Triggers:** `/coeus:atlas` · `"project atlas"` · `"project map"` · `"project at a glance"` · `"visualise this project"` · `"visualize this project"` · `"explain this project visually"` · `"map my project"`
 
 ---
 
@@ -73,33 +73,9 @@ Hard rules, not preferences: no CDN, no external font, no image fetch, no networ
 
 ## Phase 3 — Review
 
-Four checks, always run: a **design-rule check** against the full `design_rules.md` checklist (every edge verb-labelled, ≤5 groups, no colour-only encoding, no legend, MoC and ToC each list every node exactly once); the **self-containment grep** above; an **output check** confirming `Outputs/` holds exactly the four named files and no versioned sibling; and, since v1.5.0, the **browser gate**.
+Four checks, always run: a **design-rule check** against the full `design_rules.md` checklist (every edge verb-labelled, ≤5 groups, no colour-only encoding, no legend, MoC and ToC each list every node exactly once); the **self-containment grep** above; an **output check** confirming `Outputs/` holds exactly the four named files and no versioned sibling; and a **render check** confirming the `window.onerror` banner is not showing and the Overview actually drew its boxes.
 
 The render check carries a hard-won lesson. v1.2.0's headless test suite passed in full while a real user's mouse click on a group box did nothing — the pan handler called `setPointerCapture` on `pointerdown` unconditionally, so the browser retargeted the following `click` to the capturing wrapper and the group box's own handler never fired. Every automated test had driven clicks with synthetic `dispatchEvent(new MouseEvent('click'))`, which bypasses pointer capture entirely and so never caught it. The v1.2.1 fix waits for an actual drag (movement > 4px) before capturing the pointer, and the doctrine is now load-bearing: **drive clicks with real pointer input where the runner supports it (Playwright mouse), never `dispatchEvent` alone** — synthetic clicks can pass a suite while a human's click does nothing.
-
-### The browser gate (v1.5.0)
-
-Up to v1.4.0 the render check ran "where a headless runner is available": a good intention with no script behind it. v1.5.0 ships the script. `skills/atlas/scripts/browser_check.mjs` opens both HTML outputs in headless Chromium and checks what a reader sees against `atlas.json`, the only source of truth:
-
-```bash
-node skills/atlas/scripts/browser_check.mjs Outputs --json
-```
-
-| ID | What it proves |
-|---|---|
-| A1, A10 | No error banner; no script or console errors |
-| A2, A3 | One Overview box per group; one verb-labelled aggregated edge per group pair |
-| A4, A5 | A **real mouse click** opens the member panel with the right count; the ego view shows the right parents and children |
-| A6, A7 | Every edge appears in List; Grid cells sum to the edge count and the diagonal equals internal edges, empty cells shown |
-| A8, A9 | Search opens the right ego view; the theme toggle cycles System → Light → Dark |
-| A11 | Dark scheme and a 390 px phone viewport both render |
-| A12, T3 | Zero network requests from either page. Every non-`file://` request is blocked and counted |
-| T1 | The ToC reads in full with scripting off: every node listed and on the Panorama |
-| T2 | A real hover on a Panorama node draws its relations **and leaves the node clickable** |
-
-Exit `0` PASS, `1` FAIL (the receipt names each failure), `2` UNAVAILABLE. **UNAVAILABLE is never reported as a pass.** The gate installs nothing, fetches nothing and never writes into `Outputs/`; screenshots go only to a `--shots` folder outside it. The pattern (a typed intermediate, then a real-browser gate, then one receipt) is borrowed from archify's `finalize`. The code is Coeus's own.
-
-**What it caught on its first run.** On the Panorama, the relation edges drawn on hover sat on top of the node marks and took the pointer. The edge layer stole the hover, so the edges cleared, then redrew: a flicker loop. A click where an edge crossed its own node could miss the link. Every earlier check passed this, because none of them moved a real mouse. Fixed in `toc_reference.py` (`#pn-edges{pointer-events:none}`) and recorded in schema.md § Panorama.
 
 A fifth check, **council review**, is gated: only on explicit request does Atlas launch `Skill(skill="coeus:llm-council", args="<the atlas + its sources>")` to stress-test the atlas's claims; it is skipped silently otherwise.
 
@@ -118,8 +94,7 @@ A fifth check, **council review**, is gated: only on explicit request does Atlas
 
 | Version | Date | Change |
 |---|---|---|
-| **1.5.0** (current) | 2026-Dec-13 | The browser gate — `scripts/browser_check.mjs` turns the Phase-3 render check into a deterministic real-Chromium run with a PASS / FAIL / UNAVAILABLE receipt (15 checks, real pointer input, zero-network enforcement, scripting-off ToC, phone viewport). Pattern borrowed from archify's `finalize`. Its first run caught a Panorama hover defect (relation edges took the pointer from their own node), fixed in `toc_reference.py`. Bundled example `references/example_atlas.json`. |
-| **1.4.0** | 2026-Nov-30 | The Panorama — the ToC hero becomes the whole project as one radial clickable graph (chronology ring / artefact interior / semantic exterior), adapted from the Kostakos session-graph. Phos 1.0.0 perceptual palette (all-pairs CVD-validated, both modes) replaces the v1.1.0 set; three-state theme toggle on both HTML outputs; `#ego=` deep-link route; additive optional schema fields (beat status/replaces, resolvable threads, `meta.palette`). |
+| **1.4.0** (current) | 2026-Nov-30 | The Panorama — the ToC hero becomes the whole project as one radial clickable graph (chronology ring / artefact interior / semantic exterior), adapted from the Kostakos session-graph. Phos 1.0.0 perceptual palette (all-pairs CVD-validated, both modes) replaces the v1.1.0 set; three-state theme toggle on both HTML outputs; `#ego=` deep-link route; additive optional schema fields (beat status/replaces, resolvable threads, `meta.palette`). |
 | **1.3.0** | 2026-Sep-08 | `atlas_toc.html` — the fourth evergreen output, a visual Contents hub with an inline SVG ecosystem explainer, quick-link chips, and a by-group/by-kind contents grid. Evergreen gate now covers four files. |
 | **1.2.1** | 2026-Sep-04 | Fix: Overview drill-in dead to real mouse clicks — a pointer-capture bug shipped in v1.1.0/v1.2.0. Render check now requires verification under real pointer input, not just synthetic `dispatchEvent`. |
 | **1.2.0** | 2026-Sep-04 | `atlas_moc.md` — a Master of Content, the third evergreen output. Formalised the create/refresh gate: existing `atlas.json` forces a refresh regardless of how the run was invoked. |

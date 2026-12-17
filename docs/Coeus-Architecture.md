@@ -55,8 +55,7 @@ Every skill in Coeus has both.
 Tier 1 — Nano-skill                 │ Family: decision
   └─ One output type or domain      │   llm-council, ep-council, morpheus*,
   └─ ≤ 3,000 tokens                 │   the-architect*, prompt-master,
-                                    │   caveman, tldr, perspective, value,
-                                    │   plugin-creator, seer
+                                    │   caveman, tldr, plugin-creator, seer
 Tier 2 — Cluster skill              │ Family: tools
   └─ 2-4 related skills merged      │   ooxml-repair, ooxml-fields,
   └─ Reads _shared/ for common rules│   docx-inventory, project-lifecycle*,

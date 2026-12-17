@@ -34,7 +34,7 @@ never a crash).
 |---|---|---|---|
 | `project` | string | yes | Display name, header strip |
 | `generated` | string | yes | ISO-8601 date or datetime of this build |
-| `atlas_version` | string | yes | Schema/generator version, `"1.5.0"` for this release |
+| `atlas_version` | string | yes | Schema/generator version, `"1.4.0"` for this release |
 | `sources[]` | array of object | yes | Every mined source. `{kind, path, note?}` where `kind` ∈ `handover \| artefacts_index \| telemetry \| git \| readme \| changelog \| docs \| filesystem \| interview \| user` |
 | `moc` | string | no | Filename of the Master of Content beside `atlas.html`, normally `"atlas_moc.md"`. Its presence is what makes the atlas render a companion-index link in its header strip; omit it and the page renders exactly as it did before 1.2.0 |
 | `toc` | string | no | Filename of the visual table of contents beside `atlas.html`, normally `"atlas_toc.html"`. Its presence is what makes the atlas render a **Contents** link in its header strip; omit it and the page renders exactly as it did before 1.3.0 |
@@ -410,9 +410,7 @@ scripting off):**
 
 **Relations draw on demand only.** `map.edges` are not drawn by default;
 hovering or keyboard-focusing an artefact draws that node's edges with their
-verb labels (focus pins them; Escape clears). The edge layer takes **no
-pointer events** (`#pn-edges{pointer-events:none}`, since 1.5.0): a drawn edge
-must never sit between the pointer and the node it belongs to. This is the recorded
+verb labels (focus pins them; Escape clears). This is the recorded
 **harmonisation ruling**: the Panorama's job is *navigate + glance*, the
 atlas Map's job is *interrogate relations* — the division of labor that keeps
 either page from re-growing the full-graph hairball.
@@ -458,7 +456,7 @@ the type.
   "meta": {
     "project": "Kestrel Field Review",
     "generated": "2026-09-01",
-    "atlas_version": "1.5.0",
+    "atlas_version": "1.4.0",
     "moc": "atlas_moc.md",
     "toc": "atlas_toc.html",
     "sources": [
