@@ -24,7 +24,7 @@ else:
     ROOT = pathlib.Path(__file__).resolve().parent.parent
 OWNED = {'ep-council', 'llm-council', 'morpheus', 'the-architect', 'plugin-creator',
          'coeus-router', 'ooxml-repair', 'ooxml-fields', 'docx-inventory', 'project-lifecycle',
-         'dug_binary', 'obsidian-vault', 'minto', 'seer', 'atlas', 'keymaker', 'tldr'}
+         'dug_binary', 'obsidian-vault', 'minto', 'seer', 'atlas', 'keymaker', 'tldr', 'perspective', 'value'}
 VENDORED = {'caveman', 'prompt-master'}
 
 # Description char cap: single source of truth is build-plugin.py's
@@ -141,6 +141,49 @@ def test_skills():
                     f'line {e.lineno}: {e.msg}')
         if py_blocks:
             ok(f'{name}: {len(py_blocks)} python block(s) parse')
+
+
+def test_atlas_gate():
+    """atlas 1.5.0 browser gate: syntax always; a real run on the bundled
+    example when node + Playwright are present. UNAVAILABLE (exit 2) is
+    recorded as skipped, never as a gate pass."""
+    section('A2. Atlas browser gate')
+    gate = ROOT / 'skills/atlas/scripts/browser_check.mjs'
+    ref = ROOT / 'skills/atlas/references'
+    if not gate.is_file():
+        bad('atlas: browser_check.mjs exists', 'missing'); return
+    ok('atlas: browser_check.mjs exists')
+    node = shutil.which('node')
+    if not node:
+        ok('atlas: browser gate run SKIPPED (no node on this runner)'); return
+    r = subprocess.run([node, '--check', str(gate)], capture_output=True, text=True)
+    if r.returncode: bad('atlas: browser_check.mjs parses', r.stderr.strip()[:200]); return
+    ok('atlas: browser_check.mjs parses')
+    import tempfile
+    sys.path.insert(0, str(ref))
+    try:
+        import toc_reference
+    finally:
+        sys.path.pop(0)
+    d = json.loads((ref / 'example_atlas.json').read_text(encoding='utf-8'))
+    tpl = (ref / 'template.html').read_text(encoding='utf-8')
+    with tempfile.TemporaryDirectory() as td:
+        out = pathlib.Path(td) / 'Outputs'; out.mkdir()
+        (out / 'atlas.json').write_text(json.dumps(d), encoding='utf-8')
+        (out / 'atlas.html').write_text(tpl.replace('/*__ATLAS_DATA__*/{}', json.dumps(d)), encoding='utf-8')
+        (out / 'atlas_toc.html').write_text(toc_reference.build_toc(d), encoding='utf-8')
+        r = subprocess.run([node, str(gate), str(out), '--json'], capture_output=True, text=True, timeout=300)
+    if r.returncode == 2:
+        ok('atlas: browser gate run SKIPPED (Playwright/Chromium unavailable — not a pass)'); return
+    try:
+        rec = json.loads(r.stdout)
+    except Exception:
+        bad('atlas: browser gate receipt parses', (r.stdout + r.stderr)[:200]); return
+    failed = [c['id'] + ' ' + c.get('detail', '') for c in rec['checks'] if not c['ok']]
+    if r.returncode == 0 and not failed:
+        ok(f'atlas: browser gate PASS on example ({len(rec["checks"])} checks)')
+    else:
+        bad('atlas: browser gate PASS on example', '; '.join(failed)[:300] or rec.get('errors'))
 
 
 def test_cross():
@@ -312,6 +355,7 @@ def report():
 
 if __name__ == '__main__':
     test_skills()
+    test_atlas_gate()
     test_cross()
     test_hooks()
     if '--plugin' in sys.argv:

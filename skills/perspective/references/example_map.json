@@ -1,0 +1,54 @@
+{
+ "title": "Tool library app: perspective map (invented example)",
+ "subject": "A small paid app that lets neighbourhood tool libraries take bookings; run by two founders, paid for by the libraries.",
+ "question": "How does this app help, seen from humanity, society and industry?",
+ "byline": "Coeus example | invented subject | not a real business",
+ "source_limit": "Lens set follows Reid Hoffman's article \"Humanity, society, industry\" (25 Nov 2026), summarised in Coeus's words; the method of attack is Coeus's own.",
+ "status_note": "Every fact in this example is invented to show the format.",
+ "lenses": [
+  {"id":"H","name":"Humanity","order":1,"core":true,"question":"Does a person end up able to do, know or decide something they could not before?"},
+  {"id":"S","name":"Society","order":2,"core":true,"question":"Does a community or institution work better, more fairly or more openly?"},
+  {"id":"I","name":"Industry","order":3,"core":true,"question":"Does the sector produce more value, or waste less, for the same effort?"},
+  {"id":"LO","name":"Losers","order":4,"core":false,"question":"Who is worse off?"},
+  {"id":"PL","name":"Planet","order":5,"core":false,"question":"What changes physically?"},
+  {"id":"IS","name":"Insider","order":6,"core":false,"question":"What do the founders want?"}
+ ],
+ "angles": [
+  {"id":"H1","lens":"H","angle":"People can repair things they could not afford tools for","mechanism":"Booking makes scarce tools findable and reservable","beneficiary":"Low-income households","evidence":"assumption","attack":"The library lends the tools; the app only schedules them","verdict":"holds_if","condition":"bookings by first-time borrowers rise after launch","kind":"benefit"},
+  {"id":"H2","lens":"H","angle":"People learn practical skills","mechanism":"Tool pages link to how-to guides","beneficiary":"Borrowers","evidence":"unknown","attack":"Free videos already teach this; no sign the links are used","verdict":"falls","condition":"","kind":"benefit"},
+  {"id":"H3","lens":"H","angle":"Reduces loneliness through shared spaces","mechanism":"More visits to the library","beneficiary":"Isolated residents","evidence":"unknown","attack":"A humanity-size claim from a scheduling tool; no causal path","verdict":"falls","condition":"","kind":"benefit"},
+  {"id":"S1","lens":"S","angle":"Volunteer-run libraries stay open with fewer volunteers","mechanism":"Self-service booking and reminders replace desk time","beneficiary":"Library committees","evidence":"verified","attack":"Only two libraries measured","verdict":"holds","condition":"","kind":"benefit"},
+  {"id":"S2","lens":"S","angle":"Councils get usage numbers to justify funding","mechanism":"Monthly lending report","beneficiary":"Councils and libraries","evidence":"assumption","attack":"No council has asked for the report","verdict":"holds_if","condition":"one council uses the report in a funding decision","kind":"benefit"},
+  {"id":"S3","lens":"S","angle":"Lending records sit with a private company","mechanism":"Borrower history is stored on the vendor's servers","beneficiary":"Nobody","evidence":"verified","attack":"Export exists but no library has tested it","verdict":"holds","condition":"","kind":"cost"},
+  {"id":"I1","lens":"I","angle":"Libraries waste less time on no-shows","mechanism":"Deposits and reminders","beneficiary":"Libraries","evidence":"verified","attack":"A shared calendar gets most of the benefit","verdict":"holds_if","condition":"no-show rate falls further than with a shared calendar","kind":"benefit"},
+  {"id":"I2","lens":"I","angle":"Creates a small software business","mechanism":"Subscription per library","beneficiary":"Founders","evidence":"assumption","attack":"About 300 libraries exist nationally; the ceiling is low","verdict":"holds_if","condition":"100 libraries pay within three years","kind":"benefit"},
+  {"id":"I3","lens":"I","angle":"Tool makers learn what people actually borrow","mechanism":"Aggregate lending data sold to manufacturers","beneficiary":"Manufacturers","evidence":"unknown","attack":"Depends on selling borrowers' data they were not asked about","verdict":"falls","condition":"","kind":"benefit"},
+  {"id":"LO1","lens":"LO","angle":"Residents without smartphones lose access","mechanism":"Booking moves online","beneficiary":"Nobody","evidence":"assumption","attack":"Desk booking could be kept","verdict":"holds_if","condition":"libraries drop walk-in booking","kind":"cost"},
+  {"id":"PL1","lens":"PL","angle":"Fewer tools bought and thrown away","mechanism":"Borrowing replaces buying","beneficiary":"Everyone","evidence":"unknown","attack":"The library causes this, not the app; no measurement","verdict":"falls","condition":"","kind":"benefit"},
+  {"id":"IS1","lens":"IS","angle":"Founders plan to sell within five years","mechanism":"A buyer may raise prices or close the service","beneficiary":"Founders","evidence":"verified","attack":"None: stated in the business plan","verdict":"holds","condition":"","kind":"cost"}
+ ],
+ "weight": [
+  {"id":"S1","why":"The one benefit that is measured. It is small and local, which is what an honest pitch should say."},
+  {"id":"S3","why":"A cost at the society lens that sits under every other benefit."},
+  {"id":"H1","why":"The only humanity-level angle still standing, and only if first-time borrowing rises."}
+ ],
+ "non_payer": {"who": "A resident who borrows a drill once a year and never sees a bill", "can_now": "Reserve the tool from home and find it there, because the library stayed open with fewer volunteers.", "angle": "S1", "answered": true},
+ "conflicts": [
+  {"gain":"I3","cost":"S3","label":"Revenue from lending data is paid for with borrowers' trust in a community institution."},
+  {"gain":"I2","cost":"IS1","label":"The business case rests on a sale that could end the service libraries rely on."}
+ ],
+ "losers": [
+  {"who":"Residents without smartphones","how":"lose walk-in access if booking goes online only."},
+  {"who":"Libraries after a sale","how":"face higher prices or closure with their records elsewhere."}
+ ],
+ "inversions": [
+  {"id":"S1","opposite":"Libraries need more volunteer time, to support the app.","path":"Older volunteers cannot use it and bookings arrive by both routes."},
+  {"id":"H1","opposite":"The same people borrow, more conveniently.","path":"The app reaches only residents who already used the library."}
+ ],
+ "frame_critique": "The three lenses are all framed as benefit, so the frame flatters any product that helps an institution. It hid the two things that matter most here: who holds the records, and what the founders intend to do with the company.",
+ "change": ["First-time borrower counts before and after launch.","A tested export of one library's full records.","Whether any council uses the usage report."],
+ "use": [
+  {"audience":"Libraries","use":["S1","I1"],"avoid":["H3","PL1"],"note":"Sell time saved; show the export working."},
+  {"audience":"Funders","use":["S2","H1"],"avoid":["H2","I3"],"note":"Only with the conditions stated."}
+ ]
+}
