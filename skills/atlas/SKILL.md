@@ -1,6 +1,6 @@
 ---
 name: atlas
-version: 1.4.0
+version: 1.5.0
 argument-hint: "[create|refresh|interview] [optional project path]"
 description: >-
   Trigger on: /coeus:atlas, "project atlas", "project map", "project at a glance", "visualise this project", "visualize this project", "explain this project visually", "map my project". Builds one self-contained interactive HTML atlas of any project (coding or not): intent, scope, artifact map, causal history, guardrails, re-entry state. Fires only for a visual overview OF A PROJECT — never for DUG lineage, session resume or handover, or document structuring.
@@ -157,19 +157,35 @@ not the delegation, is the deliverable.
    timestamped sibling of any of them. Open the MoC and the ToC: every map node
    appears exactly once in each one's by-group cut, every node is reachable in
    the ToC by kind as well, and their relative links resolve from `Outputs/`.
-4. **Render check — always.** A file that throws on load passes both checks
-   above. Load `Outputs/atlas.html` and confirm the `window.onerror` banner is
-   **not** showing and the Overview actually drew its group boxes. Where a
-   headless runner is available (node + jsdom, Playwright), assert it: one box
-   per group and one labelled edge per ordered group pair; a group click opens
-   the member panel with the right member count; a node click opens the ego view
-   with the right parent/child counts; List carries every edge as at least one
-   chip; Grid's cells sum to the edge count and its diagonal equals the
-   intra-group counts; all three toggles and search work. **Drive clicks with
-   real pointer input where the runner supports it (Playwright mouse), never
-   only `dispatchEvent`** — synthetic clicks bypass pointer capture and can
-   pass while a human's click does nothing (the v1.2.0 pan-capture bug). Fix
-   the *data* and re-render; the shell is not edited to pass a check.
+4. **Browser gate — always.** Run the bundled real-browser check (pattern
+   borrowed from archify's `finalize`; see design_rules.md §Provenance):
+
+   ```bash
+   node skills/atlas/scripts/browser_check.mjs Outputs --json
+   ```
+
+   It opens `atlas.html` and `atlas_toc.html` in headless Chromium, blocks
+   every request that leaves `file://`, and checks the page against
+   `atlas.json`: no error banner and no console errors; one Overview box per
+   group and one verb-labelled edge per group pair; a **real mouse click**
+   (never `dispatchEvent`) on a group opens its members with the right count;
+   the ego view's parent and child counts; every edge in List; Grid cells sum to
+   the edge count with the diagonal equal to the internal edges; search; the
+   theme cycle; a dark 390 px phone viewport; the ToC complete with scripting
+   off; and a real hover on the Panorama draws the node's relations **without
+   covering the node**. Exit `0` PASS, `1` FAIL (the receipt names each
+   failed check), `2` UNAVAILABLE (no Playwright or Chromium here).
+   - **UNAVAILABLE is never a pass.** Report it in one line, say the browser
+     gate did not run, and fall back to loading the page by hand: confirm the
+     error banner is hidden and the Overview drew its boxes.
+   - Screenshots only with `--shots <dir>` outside `Outputs/` (four-file rule).
+     The gate never writes into `Outputs/`.
+   - The gate installs nothing and fetches nothing. If Chromium is somewhere
+     non-standard, set `ATLAS_CHROMIUM` to its path.
+   - On FAIL, fix the *data* and re-render, then run the gate again. The shell is
+     not edited to pass a check. A real shell defect (as with the 1.5.0 Panorama
+     hover fix) is fixed in `template.html` or `toc_reference.py` as its own
+     versioned change.
 5. **Council review — gated.** Only on explicit request: launch
    `Skill(skill="coeus:llm-council", args="<the atlas + its sources>")` to
    stress-test the *claims* the atlas makes. Skip silently otherwise.
@@ -214,6 +230,9 @@ commit.
   prior `atlas.json` on every refresh.
 - **Self-contained output.** One HTML file, inline CSS/JS, no CDN, font, image,
   or network fetch. It must open from a NAS share with no network.
+- **No pass without the browser gate.** A run is finished only on a PASS from
+  `scripts/browser_check.mjs`, or on an UNAVAILABLE that you report as such.
+  Never describe an atlas as checked when the gate did not run.
 - **History is causal.** Beats state what/why/outcome. A dated event list is a
   failed Story region.
 - Uncertainty handling per `_shared/uncertainty_rules.md`; design claims trace to

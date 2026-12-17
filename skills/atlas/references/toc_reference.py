@@ -344,6 +344,7 @@ figure.pan figcaption .disc{color:var(--mut);font-style:italic}
 .tsq{fill:var(--fg);stroke:var(--fg);stroke-width:1.4}
 .tsq.hollow{fill:var(--bg)}
 .pn-thread:hover .tsq,.pn-thread:focus .tsq{stroke:var(--acc);stroke-width:2.6}
+#pn-edges{pointer-events:none}
 #pn-edges path{fill:none;stroke:var(--fg);stroke-width:1.3;marker-end:url(#par);color:var(--fg)}
 #pn-edges .vbg{fill:var(--bg);stroke:var(--bd);stroke-width:.8;rx:3}
 #pn-edges .vtx{font-size:10.5px;fill:var(--fg);font-style:italic}
@@ -557,7 +558,7 @@ def build_toc(d, title=None):
     A('<meta name="viewport" content="width=device-width, initial-scale=1">')
     A('<title>%s</title>' % e(title or (meta['project'] + ' Atlas Contents')))
     A('<!--')
-    A('  Coeus atlas visual table of contents - v1.4.0, self-contained by contract.')
+    A('  Coeus atlas visual table of contents - v1.5.0, self-contained by contract.')
     A('  Derived entirely from atlas.json; regenerated in place on every refresh.')
     A('  Palette: Phos 1.0.0 (references/palette.md). The Panorama and all content')
     A('  are static SVG/HTML: the page reads fully with scripting off; the inline')

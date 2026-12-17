@@ -2,6 +2,30 @@
 
 ---
 
+## 2026-Dec-13 (v3.35.0) · 2026-Dec-13 03:30 UTC · atlas v1.5.0 — the browser gate
+
+### Added — `skills/atlas/scripts/browser_check.mjs`
+The Phase-3 render check used to run only "where a headless runner is available", with nothing behind it. It is now a script, run on every build:
+- **Real browser, real input.** Opens `atlas.html` and `atlas_toc.html` in headless Chromium. Clicks and hovers go through the mouse, never `dispatchEvent`.
+- **Checked against `atlas.json`.** 15 checks: error banner and console; one Overview box per group and one verb-labelled edge per group pair; member-panel and ego-view counts; every edge in List; Grid sums and diagonal; search; theme cycle; dark 390 px phone viewport; the ToC complete with scripting off; Panorama hover.
+- **Zero network, enforced.** Every request that leaves `file://` is blocked and fails the run.
+- **A receipt and three exit codes.** 0 PASS, 1 FAIL (each failure named), 2 UNAVAILABLE. UNAVAILABLE is never reported as a pass.
+- **Read-only.** Installs nothing, fetches nothing, never writes into `Outputs/`. Screenshots only with `--shots` to a folder outside it.
+
+### Fixed — Panorama hover (found by the gate on its first run)
+Relation edges drawn on hover sat on top of the node marks and took the pointer. The hover flickered (draw, lose the pointer, clear, redraw), and a click where an edge crossed its own node could miss the link. Every earlier check passed because none moved a real mouse. `toc_reference.py` now sets `#pn-edges{pointer-events:none}`; schema.md § Panorama records the rule; design_rules.md adds a checklist item.
+
+### Added — fixture and harness
+`skills/atlas/references/example_atlas.json` (the schema's worked example, as a file). `scripts/coeus_full_test.py` section A2 renders it and runs the gate: 15/15 PASS here; recorded as skipped where Playwright is absent (the CI runner), never as a pass.
+
+### Changed — documentation
+`skills/atlas/SKILL.md` (1.5.0; Phase 3 step 4 and a new hard rule), `references/schema.md` (`atlas_version` 1.5.0, Panorama pointer rule), `references/design_rules.md` (checklist items, provenance row), `docs/Atlas.md` (browser-gate section, version row), `docs/SKILLS.md`, `skills/_shared/SKILL_REGISTRY.md`, `README.md`, `Coeus_LLM_HANDOVER.md`, `.claude-plugin/plugin.json` (3.35.0), `docs/releases/v3.35.0.md`, `index.html` regenerated.
+
+### Provenance
+The pattern (typed intermediate, then a real-browser gate, then one receipt) is borrowed from archify's `finalize` (tt-a1i/archify, Apache-2.0, read at commit `e49d268`). No archify code is copied. Deliberately not borrowed: its update check on every run, its proactive page offers, its Node toolchain.
+
+---
+
 ## 2026-Dec-10 (v3.34.0) · 2026-Dec-10 14:10 · perspective v1.2.0 — re-grounded in the article
 
 ### Changed — the default lens set now rests on the article as read
