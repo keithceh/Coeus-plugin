@@ -17,7 +17,7 @@ Perspective does both jobs in order: it lists widely, then it attacks everything
 
 ## What You Get — One Page, Picture First
 
-![An example perspective map: the target figure, the counts, the tally and the three angles that carry weight](../assets/perspective-map.png)
+![An example perspective map: the target figure, the counts, the tally and the three angles that carry weight](../assets/perspective-map.webp)
 
 *An invented example (`skills/perspective/references/example_map.json`). Open `example_map.html` beside it to see the full page.*
 

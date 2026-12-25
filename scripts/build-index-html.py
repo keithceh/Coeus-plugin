@@ -52,7 +52,10 @@ md = markdown.Markdown(extensions=[
 
 def render(p: Path) -> str:
     md.reset()
-    return md.convert(p.read_text(encoding="utf-8"))
+    # Lazy-load every image: images in hidden panels then cost no data
+    # transfer until a reader opens that panel (Vercel free-tier allowance).
+    return md.convert(p.read_text(encoding="utf-8")).replace(
+        "<img ", '<img loading="lazy" decoding="async" ')
 
 # Only main tabs (parent is None) appear in the nav.
 nav = "\n".join(

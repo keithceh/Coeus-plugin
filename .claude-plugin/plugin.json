@@ -1,6 +1,6 @@
 {
   "name": "coeus",
-  "version": "3.35.0",
+  "version": "3.36.0",
   "description": "E&P-industry skill suite for high-stakes decisions: LLM-Council multi-model deliberation, EP-Council 9-supermajor adversarial deal review, Morpheus prompt pipeline, The Architect combo, Plugin-Creator, Coeus-Router, Seer routing evals, Project-Lifecycle, Keymaker end-to-end passes, Atlas project maps, Minto pyramid structuring, tldr 10-second decision blocks, Perspective angle maps, Value staircases, Office Tools (OOXML), Seismic Tools (dug_binary), Evergreen-Artefacts NAS publishing, plus bundled Caveman and Prompt-Master.",
   "author": {
     "name": "ENERGEIA SERVICES PTE. LTD.",

@@ -17,7 +17,7 @@ Value takes the plan apart, prices it one step at a time in several markets, and
 
 ## What You Get — One Page and One Workbook
 
-![An example value staircase: the answer, four tiles, the waterfall and the staircase by market](../assets/value-staircase.png)
+![An example value staircase: the answer, four tiles, the waterfall and the staircase by market](../assets/value-staircase.webp)
 
 *An invented example (`skills/value/references/example_value_model.json`). Open `example_value_staircase.html` beside it to see the full page.*
 

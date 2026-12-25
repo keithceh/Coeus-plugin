@@ -2,6 +2,26 @@
 
 ---
 
+## 2026-Dec-25 (v3.36.0) · 2026-Dec-25 09:15 UTC · site: cut Vercel data transfer; mirror-sync downgrade guard
+
+Also in this release: PR #35 (merged 2026-Dec-17) — the release-triggered mirror sync now refuses to run for a release whose tag is older than the mirror’s current version, so a re-run of an old release workflow can no longer downgrade the public mirror’s main. Housekeeping: `claude/security-check-before-install-4je19p` (an unmerged pre-install security review note of cathrynlavery/diagram-design v2.6.22, verdict PASS) was deleted unmerged at the owner’s direction; `claude/project-visualization-tool-5acsjd` and `fix/vercel-data-transfer` were fully merged and deleted per the single-branch policy.
+
+The Vercel free plan (team coeus00) reached 90% of its 100 GB Fast Data Transfer allowance on 2026-Dec-25, after a pause earlier in December. These changes make each visit to coeus-dun.vercel.app smaller and stop unknown addresses from returning the full page. No skill or plugin behaviour changes.
+
+### Changed — images
+- `assets/coeus-header.jpg`: resized from 1920×1280 (1.77 MB) to 800×533 (62 KB), photo metadata removed. The page shows it 400 px wide, so 800 px stays sharp on high-density screens. File name unchanged, so README and GitHub keep working.
+- `assets/perspective-map.png` → `assets/perspective-map.webp` (251 KB → 96 KB) and `assets/value-staircase.png` → `assets/value-staircase.webp` (150 KB → 60 KB), both lossless. References updated in `docs/Perspective.md`, `docs/Value.md`, `index.html` and the screenshot note in `Coeus_LLM_HANDOVER.md`.
+- `scripts/build-index-html.py` now adds `loading="lazy" decoding="async"` to every image, so images in hidden panels download only when a reader opens that panel. `index.html` carries the same change, applied by hand to match what the script now produces.
+
+### Changed — routing (`vercel.json`)
+The rewrite `/(.*)` → `/index.html` (added 2026-Jun-24 to fix 404s on `/EP-Council-Council-Members` and similar) sent every unknown address, including bot probes and broken relative links, the full 583 KB page. It now rewrites only the 31 page names that the landing page's own script recognises (taken from `MD2TAB`). Other addresses get the new small `404.html`. When a new doc page with a pathname route is added to `MD2TAB`, add its name to `vercel.json` too.
+
+### Added
+- `robots.txt`: asks crawlers to skip the raw repository files that Vercel also serves (`/skills/`, `/docs/`, `/scripts/`, `CHANGELOG.md` and others). The landing page and assets stay open.
+- `404.html`: a 0.5 KB not-found page with a link home.
+
+---
+
 ## 2026-Dec-13 (v3.35.0) · 2026-Dec-13 03:30 UTC · atlas v1.5.0 — the browser gate
 
 ### Added — `skills/atlas/scripts/browser_check.mjs`
